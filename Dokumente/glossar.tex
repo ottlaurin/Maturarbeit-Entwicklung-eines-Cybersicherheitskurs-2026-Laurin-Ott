@@ -108,3 +108,23 @@
     name={Diceware-Wortliste},
     description={Eine Diceware-Wortliste ist eine nummerierte Liste mit genau 7776 verschiedenen Wörtern. Man würfelt für jedes Wort fünfmal mit einem normalen Würfel, liest die gezogene Zahl ab und erhält so ein völlig zufälliges Wort für eine extrem sichere Passphrase.  }
 }
+
+\newglossaryentry{hybridattack}{
+    name={Hybrider Angriff},
+    description={Eine Kombination aus Wörterbuchangriff (Dictionary Attack) und Brute-Force-Angriff. Dabei werden bekannte Wörter aus Wortlisten gezielt mit typischen menschlichen Mustern wie Grossbuchstaben am Anfang, Zahlen, Jahreszahlen oder Sonderzeichen am Ende ergänzt (z.\,B. \texttt{Sommer2026!}), um vorhersehbare Passwörter schneller zu erraten.}
+}
+
+\newglossaryentry{sessioncookie}{
+    name={Session-Cookie},
+    description={Eine kleine Textdatei (Sitzungstoken), die eine Webseite nach erfolgreicher Anmeldung im Browser speichert. Dadurch erkennt der Dienst den Benutzer bei weiteren Seitenaufrufen wieder, ohne dass bei jedem Klick erneut Passwort und zweiter Faktor eingegeben werden müssen. Wird ein Session-Cookie beim Live-Phishing abgefangen, kann ein Angreifer die laufende Sitzung ohne Passwort übernehmen.}
+}
+
+\newglossaryentry{Time-based One-Time Password}{
+    name={Time-based One-Time Password},
+    description={Ein zeitbasiertes Einmalpasswort (meist ein sechsstelliger Code), das von einer Authenticator-App auf dem Smartphone aus einem geheimen Schlüssel und der aktuellen Uhrzeit berechnet wird. Der Code ist in der Regel nur 30 Sekunden gültig. Da TOTP-Codes nicht an eine bestimmte Webseite gebunden sind, können sie beim Live-Phishing abgefangen und in Echtzeit missbraucht werden.}
+}
+
+\newglossaryentry{credentialstuffing}{
+    name={Credential Stuffing},
+    description={Eine automatisierte Angriffsmethode, bei der gestohlene Zugangsdaten (Benutzername/E-Mail-Adresse und Passwort) aus einem früheren Datenleck systematisch bei anderen Online-Diensten ausprobiert werden. Der Angriff nutzt aus, dass viele Nutzer dasselbe Passwort für mehrere Konten verwenden.}
+}
