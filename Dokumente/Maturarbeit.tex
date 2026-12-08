@@ -6,6 +6,8 @@
 \usepackage{lmodern}
 \usepackage{docmute}
 \usepackage{titlesec}
+\usepackage{multirow}
+\usepackage{pdfpages}
 
 % --- CSQUOTES (Vom Biblatex-Paket empfohlen) ---
 \usepackage{csquotes}
@@ -53,7 +55,16 @@
 
 % --- FARBEN & VERLINKUNGEN ---
 \usepackage{xcolor}
+\definecolor{maincolor}{RGB}{25, 55, 109}
+\definecolor{accentcolor}{RGB}{0, 130, 120}
 \usepackage[colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, citecolor=blue!60!black]{hyperref}
+
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, decorations.pathreplacing}
 
 % --- CLEVEREF (MUSS NACH HYPERREF GELADEN WERDEN) ---
 \usepackage[ngerman]{cleveref}
@@ -95,7 +106,7 @@
 \input{akronyme.tex}
 \input{glossar.tex}
 
-% --- NEU: ECHTE SUBSUBSUBSECTION DEFINIEREN ---
+% --- SUBSUBSUBSECTION DEFINIEREN ---
 \titleclass{\subsubsubsection}{straight}[\subsubsection]
 \newcounter{subsubsubsection}[subsubsection]
 \renewcommand\thesubsubsubsection{\thesubsubsection.\arabic{subsubsubsection}}
@@ -148,18 +159,19 @@
 
 % --- STRUKTUR & SEITENNUMMERIERUNG AB EINLEITUNG ---
 \newpage
-\pagenumbering{arabic} % Ab hier beginnt die sichtbare Nummerierung mit Seite 1
-\setcounter{page}{1}
 
 \section{Einleitung}
 \label{sec:einleitung}
+\pagenumbering{arabic}
+\setcounter{page}{1}
 
 \subsection{Motivation und Relevanz}
-In einer Welt, in der sich viele Aspekte unseres Lebens online abspielen, gehören Cyberangriffe längst zum Alltag. Während Sicherheitssoftware, Firewalls und Verschlüsselungen immer besser werden, haben Hacker eine viel einfachere Schwachstelle für sich entdeckt, nämlich uns Menschen. Denn am Ende nützt das beste Sicherheitssystem nichts, wenn man selbst auf den falschen Link klickt.
+Fast unser ganzer Alltag spielt sich heute online ab, vom Chatten über Online-Shopping bis hin zu Schulplattformen. Während Firewalls, Virenscanner und Verschlüsselungen immer besser werden, nutzen Angreifer eine deutlich einfachere Schwachstelle aus, den Menschen selbst. Denn das beste Sicherheitssystem nützt wenig, wenn jemand auf einen gefälschten Link klickt oder sein Passwort auf einer kopierten Seite eingibt.
 
-Dass \gls{phishing} kein theoretisches Problem aus den Nachrichten ist, zeigen die offiziellen Zahlen des Schweizer Bundesamts für Cybersicherheit \cite{bacs2026statistik}. Allein in der Woche 41 des Jahres 2026 wurden in der Schweiz 1'271 Cybervorfälle gemeldet\cite{bacs2026statistik}. Mit 503 Meldungen steht \gls{phishing} weit an der Spitze aller Kategorien weit vor allgemeinem Betrug oder Spam\cite{bacs2026statistik}. Schaut man sich den Verlauf an, sieht man einen krassen Anstieg. Anfang 2026 lagen die Zahlen noch bei rund 140 Meldungen pro Woche, im Herbst waren es plötzlich über 500\cite{bacs2026statistik}. 
+Dass \gls{phishing} kein theoretisches Problem aus den Nachrichten ist, zeigen die offiziellen Zahlen des Schweizer Bundesamts für Cybersicherheit \cite{bacs2026statistik}. Allein in der Woche 41 des Jahres 2026 wurden in der Schweiz 1'271 Cybervorfälle gemeldet\cite{bacs2026statistik}. Mit 503 Meldungen steht \gls{phishing} weit an der Spitze aller Kategorien weit vor allgemeinem Betrug oder Spam\cite{bacs2026statistik}. Schaut man sich den Verlauf an, sieht man einen deutlichen Anstieg. Anfang 2026 lagen die Zahlen noch bei rund 140 Meldungen pro Woche, im Herbst waren es plötzlich über 500\cite{bacs2026statistik}. 
 
-Was die Sache heute so gefährlich macht, ist der rasante Fortschritt von \newline \gls{ki}. Früher konnte man \gls{phishing}-Mails meistens sofort am schlechten Deutsch, \mbox{ungewöhnliche} Satzstellungen oder Grammatikfehlern erkennen. \newline Durch moderne \gls{ki}-Tools schreiben Angreifer heute auf Knopfdruck fehlerfreie, extrem überzeugende Texte. \gls{ki} macht es Kriminellen viel leichter, Angriffe über alle möglichen Kanäle vollautomatisch zu \mbox{skalieren,} sei es per Mail, Anruf (\glslink{vishing}{Voice-Phishing} machte in Woche 41 immerhin 94 Fälle aus\cite{bacs2026statistik}) oder Messenger-Diensten.
+Besonders gefährlich wird diese Entwicklung durch moderne \gls{ki}. Früher liessen sich gefälschte E-Mails meistens sofort an schlechtem Deutsch, seltsamen Sätzen oder Rechtschreibfehlern erkennen. Heute erstellen Sprachmodelle auf Knopfdruck fehlerfreie und überzeugende Nachrichten. Ausserdem lassen sich Angriffe damit leicht auf andere Kanäle ausweiten, neben E-Mails auch auf Telefonanrufe (\gls{vishing}, 94 Fälle in Woche 41 \cite{bacs2026statistik}) oder Messenger wie WhatsApp und SMS (\gls{smishing}).
+
 
 Wie nah das Thema geht, habe ich selbst erlebt. Als wir Ferien gebucht hatten, \mbox{wurde} ein Partnerunternehmen unseres Reiseanbieters gehackt. Kurz darauf bekam mein \mbox{Vater} eine erschreckend gut gemachte WhatsApp-Nachricht, die zu einer dringenden Bestätigung aufforderte. Das Gemeine daran war, alle Daten hatten absolut gestimmt. Von unseren Namen über das Reiseziel bis hin zu den exakten Reisedaten war alles \mbox{korrekt.} Nur wer ganz genau hinschaute, erkannte die Phishing-Falle, nämlich daran, dass die Domain nicht übereinstimmte mit der des Reiseanbieters und ausserdem dass die WhatsApp-Nachricht von einem Business-Account mit brasilianischer Ländervorwahl stammte, obwohl unsere Reise gar nicht nach Brasilien ging. Wenn echte, geleakte Daten mit \mbox{\gls{ki}-generierten} Texten kombiniert werden, reichen einfache Bauchgefühle als Schutz oft nicht mehr aus.
 
@@ -167,48 +179,296 @@ Obwohl das Thema uns Jugendliche jeden Tag betrifft, kommt es in der Schule oft 
 
 \newpage
 \subsection{Zielsetzung und Fragestellung}
-Das Ziel dieser Maturitätsarbeit ist es, einen interaktiven und praxisnahen Cyber-\newline Sicherheitskurs für Gymnasialschülerinnen und -schüler zu entwickeln, \newline durchzuführen und zu evaluieren. Statt nur trockene Theorie zu büffeln, erarbeiten sich die Jugendlichen das Thema anhand von Alltagsbeispielen, mathematischen \mbox{Hintergründen,} praktischen Aufgaben sowie einem simulierten Phishing-Szenario auf Moodle. \newline Der Fokus liegt dabei auf zwei Themen, die uns im Alltag besonders betreffen, nämlich \mbox{\textbf{\gls{passwort}-Sicherheit}} und \textbf{\gls{phishing}}. \newline Mithilfe einer  Umfrage wird gemessen, ob sich das Fachwissen und das Sicherheitsbewusstsein der Teilnehmenden messbar steigern lassen. Die gewonnenen Ergebnisse fliessen anschliessend in konkrete Empfehlungen für den Informatikunterricht an Gymnasien ein. Dabei geht die Arbeit folgenden Hauptfragen nach:
-\begin{itemize}
-\item Welche theoretischen und mathematischen Grundlagen (wie die Shannon-\gls{entropie} $E = L \cdot \log_2(R)$) werden benötigt, um Schülerinnen und Schülern \gls{passwort}-Stärke und \gls{phishing}-Mechanismen verständlich zu erklären?
-\item Wie muss der Kurs praxisnah aufgebaut sein (unter Einbindung von Moodle-Elementen wie dem \gls{phishing}-Simulator, einem \gls{entropie}-Rechner und interaktiven Aufgaben), um Jugendliche für Cybergefahren zu sensibilisieren und ihnen konkrete Tipps für den Alltag mitzugeben?
-\item Welche Handlungsempfehlungen lassen sich aus der Auswertung der Pre- und Post-Tests für die Verankerung von Cybersicherheit im Gymnasialunterricht ableiten?
-\end{itemize}
+Das Ziel dieser Maturitätsarbeit ist es, einen interaktiven und praxisnahen Cyber-\newline Sicherheitskurs für Gymnasialschülerinnen und -schüler zu entwickeln, durchzuführen und zu evaluieren. Statt nur trockene Theorie zu behandeln, erarbeiten sich die Jugendlichen das Thema anhand von Alltagsbeispielen, mathematischen \mbox{Hintergründen} und anderen \mbox{praktischen} Aufgaben. Der Fokus liegt dabei auf zwei Themen, die uns im Alltag \mbox{besonders} betreffen, nämlich \mbox{\textbf{\gls{passwort}-Sicherheit}} und \textbf{\gls{phishing}}. \newline Mithilfe einer  Umfrage wird gemessen, ob sich das Fachwissen und das Sicherheits-Bewusstsein der Teilnehmenden messbar steigern lassen. Die gewonnenen \mbox{Ergebnisse} \mbox{fliessen} anschliessend in konkrete Empfehlungen für den Informatikunterricht an \mbox{Gymnasien} ein. Dabei geht die Arbeit folgenden Hauptfragen nach:
+\begin{enumerate}
+    \item Welche theoretischen und mathematischen Grundlagen (wie die Shannon-\gls{entropie} $E = L \cdot \log_2(R)$, \gls{credentialstuffing} sowie die Grenzen klassischer \gls{mfa} bei \gls{livephishing}) braucht es, um Gymnasiastinnen und Gymnasiasten Passwortsicherheit und Phishing verständlich zu erklären?
+    \item Wie lässt sich eine Unterrichtseinheit praxisnah aufbauen (zum Beispiel mit einer \gls{bruteforce}-Demo, einem interaktiven \gls{entropie}-Rechner und dem Google Phishing Simulator), um Jugendliche für Cybergefahren zu sensibilisieren?
+    \item Welche Erkenntnisse zeigen sich in der Auswertung der beiden Halbklassen, und welche Empfehlungen lassen sich daraus für den Gymnasialunterricht ableiten?
+\end{enumerate}
 
 \newpage
 
 \subsection{Aufbau der Arbeit}
-Die vorliegende Arbeit gliedert sich wie folgt:
+Die Arbeit ist in folgende Kapitel gegliedert:
 \begin{itemize}
-    \item \textbf{\Cref{sec:passwortsicherheit}} behandelt die theoretischen und mathematischen Grundlagen der \newline {\gls{passwort}-Sicherheit.} Neben zentralen Begriffen und typischen Angriffsarten \newline (wie Brute-Force oder Wörterbuchangriffen) wird die Shannon-\gls{entropie} \newline ($E = L \cdot \log_2(R)$) sowie aktuelle Best Practices (z.\,B. nach \gls{nist}) erläutert.
-    \item \textbf{\Cref{sec:phishing}} widmet sich dem Thema \gls{phishing} und Social Engineering. \newline Es werden verschiedene Angriffsformen (\glslink{klassischesphishing}{klassisch}, \gls{spearphishing}, \gls{vishing}, \mbox{\gls{smishing},} \mbox{\gls{quishing}}), psychologische Wirkungsweisen sowie Schutzmassnahmen \mbox{analysiert.}
-    \item \textbf{\Cref{sec:aufgaben}} beinhaltet praxiserprobte Aufgabenblätter und Fallbeispiele, die direkt im \mbox{Unterricht} eingesetzt werden können.
-    \item \textbf{Praktische Tools \& Interaktive Komponenten:} Um das gelernte Wissen \mbox{erlebbar} zu machen, ergänzen zwei selbst entwickelte Web-Tools den Kurs:
-    \begin{itemize}
-        \item Ein \textbf{interaktiver \gls{entropie}-Rechner}, mit dem Schülerinnen und Schüler die mathematische Stärke von\glslink{passwort}{Passwörtern} in Bit berechnen und nachvollziehen, wie lange \mbox{verschiedene} Compute-Ressourcen benötigen würden, um durch einen Brute-Force-Angriff geknackt zu werden.
-        \item Ein \textbf{\gls{phishing}-Simulator}, bei dem Schülerinnen und Schüler entscheiden \mbox{müssen,} ob eine E-Mail echt oder \gls{phishing} ist. Bei einer \gls{phishing}-Mail, müssen sie begründen, an welchen Merkmalen sie den Betrug erkannt haben.
-    \end{itemize}
+    \item \textbf{\Cref{sec:grundlagen} (Fachliche Grundlagen)} erklärt die wichtigsten technischen und mathematischen Hintergründe zu Passwortsicherheit (Shannon-Entropie, \gls{nist}-Empfehlungen, Credential Stuffing) und Phishing (Domain-Aufbau, psychologische Tricks, Live-Phishing und Passkeys).
+    \item \textbf{\Cref{sec:methodik} (Methodik und Unterrichtsdurchführung)} beschreibt den \mbox{didaktischen} Aufbau des Kurses, den genauen Ablauf der beiden Lektionen sowie die eingesetzten Lernwerkzeuge.
+    \item \textbf{\Cref{sec:resultate} (Resultate der Unterrichtsevaluation)} zeigt die Ergebnisse der Umfragen aus beiden Halbklassen ($N = 19$).
+    \item \textbf{\Cref{sec:diskussion} (Diskussion)} ordnet die Ergebnisse ein, leitet Empfehlungen für den Unterricht ab und nennt die Grenzen der Auswertung.
+    \item \textbf{\Cref{sec:ausblick} und \Cref{sec:fazit} (Ausblick und Fazit)} zeigen Verbesserungs-Möglichkeiten auf und fassen die wichtigsten Erkenntnisse sowie die Erfahrungen aus der Rolle als Lehrperson zusammen.
+    \item \textbf{\Cref{sec:anhaenge} (Anhänge)} enthält die Umfragebögen, Beschreibungen der Tools sowie das komplette Unterrichtsskript mit allen Aufgaben und Musterlösungen.
 \end{itemize}
 
 \newpage
-\section{Vom Schüler zum Lehrer}
-Ich gehe nun viele Jahre in die Schule, aber das Unterrichten ist für mich Neuland. Deshalb habe ich mir im Vorfeld viele Gedanken gemacht, wie ich den Kurs aufbauen und die Inhalte vermitteln möchte. Ich habe mir überlegt, dass es wichtig ist, die Schülerinnen und Schüler aktiv einzubinden, anstatt nur frontal zu unterrichten. Deshalb habe ich interaktive Elemente wie Aufgabenblätter, Fallbeispiele und einen Entropie-Rechner entwickelt, um das Gelernte direkt anzuwenden. Dies soll es für die Jugendlichen atraktiver machen und ihnen helfen, das Wissen länger zu behalten. Ausserdem soll der Kurs praxisnah sein, damit die Schülerinnen und Schüler die Relevanz der Themen erkennen und die Tipps direkt in ihrem Alltag umsetzen können. Der Lerninhalt sollte nicht zu theoretisch sein, sondern die Jugendlichen sollen die Auswirkungen von \gls{phishing} und schwachen \glslink{passwort}{Passwörtern} direkt erleben, was dazu f¨hrt, dass ihnen das gelernte Wissen länger bleibt.
+% ==============================================================================
+% KAPITEL 2: FACHLICHE GRUNDLAGEN
+% ==============================================================================
+\section{Fachliche Grundlagen}
+\label{sec:grundlagen}
 
-\section{Skript / Kursmaterial}
+\subsection{Passwort-Entropie und aktuelle Empfehlungen}
+Wie schwer ein \gls{passwort} durch systematisches Ausprobieren (\gls{bruteforce}) zu knacken ist, lässt sich mit der Shannon-\gls{entropie} $E$ berechnen \cite{nist2025}. Werden $L$ Zeichen völlig zufällig aus einem Zeichensatz der Grösse $R$ gewählt, gibt es insgesamt $N = R^L$ mögliche Kombinationen (den sogenannten Suchraum). Mit dem Zweierlogarithmus wird diese riesige Zahl in die handliche Einheit \gls{bit} umgerechnet:
+    $$E = \log_2(N) = L \cdot \log_2(R)$$
+Weil $E$ linear mit der Länge $L$ wächst, aber nur logarithmisch mit der Grösse des \mbox{Zeichensatzes} $R$, bringt ein längeres \gls{passwort} deutlich mehr Sicherheit als das Einfügen einzelner Sonderzeichen in ein kurzes \gls{passwort}. Aktuelle Richtlinien wie jene des \gls{nist} (SP 800-63B) empfehlen deshalb lange \gls{passphrase}n aus mehreren zufälligen \mbox{Wörtern} \mbox{sowie} \gls{passwortmanager} \cite{nist2025}. Von erzwungenen, regelmässigen Passwortwechseln raten sie \mbox{hingegen} ab, weil sich viele dann nur noch schwache oder leicht abgewandelte \mbox{Passwörter} merken können \cite{nist2025}. Zudem zeigt das sogenannte \gls{credentialstuffing}, dass selbst ein \mbox{starkes} \gls{passwort} nicht hilft, wenn es nach einem \gls{datenleck} bei mehreren Diensten gleichzeitig \mbox{genutzt} wird.
+
+\subsection{Phishing, Live-Phishing und Passkeys}
+Beim \gls{phishing} nutzen Angreifer Gefühle wie Angst, Zeitdruck oder Neugier aus, damit Opfer unüberlegt auf Links klicken oder Daten eingeben \cite{bacsphishing, cisaphishingpostcard}. Technisch lässt sich eine gefälschte Webseite am sichersten über die Internetadresse (URL) erkennen, indem man die Domain von rechts nach links liest. Entscheidend ist nur die registrierte Hauptdomain direkt vor dem ersten einfachen Schrägstrich, während vorangestellte Subdomains beliebig gewählt werden können.
+
+Eine klassische \glslink{mfa}{Multi-Faktor-Authentisierung} mit SMS-Codes, \gls{totp} oder Push-Mitteilungen schützt zwar zuverlässig gegen gewöhnliches Phishing, lässt sich aber durch \gls{livephishing} (Adversary-in-the-Middle) überwinden. Dabei schaltet der Angreifer eine gefälschte Zwischenseite dazwischen, leitet Passwort und Einmalcode in Echtzeit an die echte Webseite weiter und übernimmt danach das \gls{sessioncookie} \cite{cisamfa}. Einen echten Schutz dagegen bieten erst \gls{passkey}s (nach dem FIDO2-/WebAuthn-Standard), sie sind kryptografisch fest an die echte Domain gebunden und verweigern auf einer gefälschten Seite automatisch die Anmeldung \cite{cisamfa, nist2025}.
+\newpage
+\section{Methodik und Durchführung}
+\label{sec:methodik}
+\subsection{Didaktischer Aufbau des Kurses}
+Die grösste Schwierigkeit bei der Planung des Kurses bestand darin, Themen aus der IT-Sicherheit so zu erklären, dass man sie auch ohne grosses Informatik-Vorwissen gut versteht, ohne dass sie dabei fachlich falsch werden. Vor dem Schreiben des Skripts musste deshalb genau überlegt werden, was Gymnasiastinnen und Gymnasiasten bereits wissen und wo schnell Unklarheiten entstehen.
+
+Aus dem Alltag wissen zwar die meisten, dass ein \gls{passwort} lang sein oder \mbox{Sonderzeichen} enthalten sollte. Was ein \gls{suchraum} genau ist oder warum doppelte \gls{entropie} den \mbox{\gls{suchraum}} quadriert statt verdoppelt, ist aber kaum bekannt. Ähnlich war es beim \gls{phishing}, \mbox{gefälschte} Mails kennt jeder, aber wie man Subdomains prüft oder weshalb ein SMS-Code beim \gls{livephishing} abgefangen werden kann, war für viele neu.
+
+Damit niemand abgehängt wird und der Unterricht spannend bleibt, folgt der Kurs drei einfachen Grundsätzen:
+\begin{itemize}
+    \item \textbf{Zuerst ein anschauliches Beispiel, dann die Formel:} Neue Themen \mbox{starten} nicht mit der abstrakten Theorie, sondern mit einem kleinen Beispiel. Beim \mbox{\gls{suchraum}} wird zuerst mit nur drei Buchstaben ($3^5 = 243$ Möglichkeiten) gerechnet, bevor danach die allgemeine Formel $E = L \cdot \log_2(R)$ erklärt wird.
+    \item \textbf{Selber ausprobieren statt nur zuhören:} Mit dem interaktiven \gls{entropie}-Rechner konnten verschiedene Werte für die Passwortlänge ($L$) und den Zeichensatz ($R$) getestet und deren Auswirkung auf die Knackzeit direkt abgelesen werden. Durch den Pishing-Simulator von Google konnten die Teilnehmenden selbst erleben, wie schnell man Opfer eines Phishing-Angriffs werden kann, wenn man nicht genau hinschaut.
+    \item \textbf{Vom Leichten zum Schwierigen:} Jede Lektion beginnt mit einem Einstieg aus dem Alltag, erklärt danach die Grundlagen im Skript und schliesst mit Übungs-Aufgaben ab, die schrittweise anspruchsvoller werden, bis hin zur Prüfung der \mbox{eigenen} Online-Konten.
+\end{itemize}
+\newpage
+\subsection{Ablauf der Unterrichtseinheiten}
+Der Kurs wurde an der Kantonsschule Im Lee in zwei Halbklassen durchgeführt ($n_1 = 8$ und $n_2 = 11$, insgesamt $N = 19$ Teilnehmende). Er umfasste zwei Doppelstunden à 90 Minuten. Am 11. November 2026 mit der Klasse 2a zum Thema Passwortsicherheit und am 23. November 2026 mit der Klasse 2g zu Phishing und Social Engineering. \Cref{tab:unterrichtsablauf} zeigt den genauen Ablauf beider Doppelstunden.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{@{}p{2.2cm}p{4.3cm}p{8.5cm}@{}}
+        \toprule
+        \textbf{Zeit} & \textbf{Einheit / Phase} & \textbf{Inhalt \& eingesetzte Materialien} \\
+        \midrule
+        \multicolumn{3}{@{}l}{\textit{Doppelstunde 1: Passwortsicherheit, Entropie \& Best Practices (11. November 2026, 90 Min.)}} \\
+        00--08 Min. & Einstieg \& Voting & Klassenabstimmung Passwort A vs. B (\texttt{Sh5?L@} vs. lange Passphrase) und Brute-Force-Demo. \\
+        08--23 Min. & Theorie Entropie & Angriffsarten, Zeichensatz, Suchraum und Shannon-Entropie $E = L \cdot \log_2(R)$ (inkl. Tafelrechnung). \\
+        23--45 Min. & Übungsphase 1 & Aufgabenblatt 1 (Aufgaben 1 und 3--5) mit Taschenrechner und Entropie-Rechner auf Moodle, Besprechung. \\
+        45--65 Min. & Diceware \& MFA & Zufalls-Passphrasen mit Würfeln ($W = 7'776$), NIST-Empfehlungen, Passwort-Manager und MFA. \\
+        65--85 Min. & Übungsphase 2 \& Tools & Restliche Übungen sowie Praxis-Check auf \texttt{passwortcheck.ch} und \texttt{haveibeenpwned.com}. \\
+        85--90 Min. & Evaluation & Anonyme Online-Umfrage (Microsoft Forms) zu Passwortsicherheit. \\
+        \midrule
+        \multicolumn{3}{@{}l}{\textit{Doppelstunde 2: Phishing, Social Engineering \& MFA (23. November 2026, 90 Min.)}} \\
+        00--20 Min. & Einstieg \& Quiz & Google Phishing Quiz (10 Fragen) und Einführung in Social Engineering, Phishing-Kanäle, URL-Aufbau und psychologische Trigger. \\
+        20--40 Min. & Übungsphase 1 & Partnerarbeit zu Aufgaben 7--8 und anschliessender Abgleich im Plenum. \\
+        40--55 Min. & Best Practices \& AiTM & Schutzregeln (inkl. KI-Risiken), Grenzen klassischer MFA bei Live-Phishing (Adversary-in-the-Middle) und Passkeys/FIDO2. \\
+        55--80 Min. & Übungsphase 2 & Partnerarbeit zu den Aufgaben 9--12 und gemeinsame Besprechung im Plenum. \\
+        80--90 Min. & Evaluation \& Zusatz & Anonyme Online-Umfrage (inkl. Quishing-QR-Code-Demo) sowie freiwilliger Datenleck-Check auf \texttt{haveibeenpwned.com}. \\
+        \bottomrule
+    \end{tabular}
+    \caption{Ablauf der beiden durchgeführten Doppelstunden (je $2 \times 45$ Minuten).}
+    \label{tab:unterrichtsablauf}
+\end{table}
+\newpage
+\subsection{Persönliche Reflexion: Vom Schüler zur Lehrperson}
+\label{subsec:rollenwechsel}
+
+Den eigenen Kurs vor einer Klasse zu halten, war für mich eine der spannendsten, aber auch schwierigsten Erfahrungen in dieser Maturitätsarbeit. Als Schüler ist man es \mbox{gewohnt}, im Unterricht zuzuhören, Aufgaben zu lösen und für Prüfungen zu lernen. \mbox{Plötzlich} selbst vorne zu stehen und den Unterricht zu leiten, war ein komplett anderes Gefühl. Es reicht nicht mehr, ein Thema wie die Passwort-Entropie oder Live-Phishing selbst verstanden zu haben. Man muss sich genau überlegen, in welcher Reihenfolge man es erklärt, damit es für andere auch wirklich Sinn ergibt.
+
+Am schwierigsten fand ich es einzuschätzen, wie viel Vorwissen ich voraussetzen kann. Wenn man sich selbst wochenlang in ein Thema einarbeitet, wirken Begriffe wie \emph{Zeichen-Satz}, \emph{Subdomain}, \emph{TOTP} oder \emph{Session-Cookie} irgendwann völlig normal. Beim Schreiben des Skripts und beim Erklären im Unterricht musste ich mich aber immer wieder in die Sicht der Klasse zurückversetzen und überlegen, welche Grundlagen zuerst erklärt werden müssen, bevor ich den nächsten Schritt mache.
+
+Auch während den Lektionen selbst habe ich viel darüber gelernt, wie Unterricht in der Praxis funktioniert:
+\begin{itemize}
+    \item \textbf{Zeit richtig einschätzen:} Im Klassenzimmer dauert fast alles länger, als man es zu Hause am Laptop plant. Bis alle ein Beispiel durchgerechnet haben oder mit den Aufgaben fertig sind, vergeht viel Zeit, da braucht es gute Reserve-Pläne.
+    \item \textbf{Spontane Fragen beantworten:} Während des Unterrichts kamen Fragen aus der Klasse, mit denen ich vorher nicht gerechnet hatte (zum Beispiel, warum man den Zweierlogarithmus für die Entropie verwendet). Genau solche Rückfragen haben mir aber auch geholfen zu merken, an welchen Stellen im Skript ich noch genauer erklären muss.
+    \item \textbf{Praxis weckt Interesse:} Man hat sofort gemerkt, dass die Klasse viel aufmerksamer mitmacht, sobald es nicht nur um Formeln geht, sondern um Dinge aus ihrem eigenen Alltag, wie die gefälschten WhatsApp- und SMS-Beispiele oder den Check der eigenen Konten.
+\end{itemize}
+
+Für mich persönlich war dieser Rollentausch extrem wertvoll. Man merkt dabei erst, wie viel Vorbereitung hinter einer guten Schulstunde steckt, und dass man ein Thema erst dann wirklich bis ins Detail verstanden hat, wenn man es anderen verständlich erklären kann.
+\newpage
+
+\section{Resultate der Unterrichtsevaluation}
+\label{sec:resultate}
+
+Beide Unterrichtseinheiten wurden jeweils in zwei Halbklassen durchgeführt ($n_1 = 8$ und $n_2 = 11$, insgesamt $N = 19$ Teilnehmende). Direkt im Anschluss an die jeweilige Lektion erfolgte eine anonymisierte Befragung zur Verständlichkeit der Materialien, zum \mbox{Schwierigkeitsgrad} der Aufgaben sowie zur selbsteingeschätzten Verhaltensänderung.
+
+\subsection{Evaluation der Einheit Passwortsicherheit}
+Die Rückmeldungen zur ersten Unterrichtseinheit ($N = 19$) fielen insgesamt sehr \mbox{positiv} aus (\cref{tab:eval_passwort}). Von den 16 Personen, die den Fliesstext im Skript \mbox{aktiv} nutzten, \mbox{bewerteten} 15 diesen als verständlich und anschaulich (Trifft voll zu oder Trifft eher zu). Der Aufbau der Einheit wurde von 89,5\,\% ($17/19$) als übersichtlich und sinnvoll \mbox{eingestuft}, und die Vergleichstabelle zur Passwort-Entropie wurde von 84,2\,\% ($16/19$) als hilfreich beim Verständnis bewertet.
+
+Besonders aufschlussreich ist die Einschätzung der mathematischen Entropie-Berechnung ($E = L \cdot \log_2(R)$). Während lediglich eine Person das Konzept bereits vor der Lektion kannte, gaben 26,3\,\% ($5/19$) an, die Formel ohne Schwierigkeiten verstanden zu haben, und 68,4\,\% ($13/19$) bewerteten sie nach der mündlichen Erklärung im Unterricht als verständlich. In den offenen Rückmeldungen wurde angemerkt, dass der Zweierlogarithmus im regulären Mathematikunterricht noch nicht behandelt worden war, durch die schrittweise Herleitung jedoch nachvollzogen werden konnte.
+
+Hinsichtlich der praktischen Wirkung gaben 63,2\,\% ($12/19$) der Lernenden an, ihre eigenen Passwort-Gewohnheiten aufgrund der Lektion absolut (26,3\,\%) oder grösstenteils (36,8\,\%) anpassen zu wollen. Weitere 21,1\,\% ($4/19$) nutzten bereits vor dem Unterricht einen Passwort-Manager sowie unterschiedliche Passwörter für verschiedene Dienste.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{@{}p{5.6cm}lccc@{}}
+        \toprule
+        \textbf{Bewertungskriterium} & \textbf{Antwortkategorie} & \textbf{HK 1} & \textbf{HK 2} & \textbf{Gesamt} \\
+        \midrule
+        \multirow{4}{*}{Verständlichkeit Skripttext} & Trifft voll zu & 2 & 6 & 8 (42,1\,\%) \\
+         & Trifft eher zu & 4 & 3 & 7 (36,8\,\%) \\
+         & Neutral & 1 & 0 & 1 (5,3\,\%) \\
+         & Text nicht benötigt & 1 & 2 & 3 (15,8\,\%) \\
+        \midrule
+        \multirow{3}{*}{Verständnis Entropie-Formel} & Sehr verständlich & 1 & 4 & 5 (26,3\,\%) \\
+         & Nach Erklärung verständlich & 7 & 6 & 13 (68,4\,\%) \\
+         & Vor Lektion bekannt & 0 & 1 & 1 (5,3\,\%) \\
+        \midrule
+        \multirow{4}{*}{Anpassung eigener Gewohnheiten} & Ja, absolut & 1 & 4 & 5 (26,3\,\%) \\
+         & Ja, grösstenteils & 6 & 1 & 7 (36,8\,\%) \\
+         & Bereits umgesetzt & 1 & 3 & 4 (21,1\,\%) \\
+         & Eher nicht / Nein & 0 & 3 & 3 (15,8\,\%) \\
+        \bottomrule
+    \end{tabular}
+    \caption{Auswertung der Befragung zur Unterrichtseinheit Passwortsicherheit ($N = 19$; HK\,1: $n=8$, HK\,2: $n=11$).}
+    \label{tab:eval_passwort}
+\end{table}
+
+\subsection{Evaluation der Einheit Phishing und MFA}
+Auch in der zweiten Unterrichtseinheit ($N = 19$) erreichte das Kursmaterial hohe Zustimmungswerte (\cref{tab:eval_phishing}). 94,7\,\% ($18/19$) bewerteten den Skripttext als verständlich und anschaulich, 89,5\,\% ($17/19$) empfanden den Aufbau als sinnvoll und den Schwierigkeitsgrad der Phishing-Aufgaben als angemessen.
+
+Nach Abschluss der Lektion gaben 89,5\,\% ($17/19$) der Schülerinnen und Schüler an, sich beim Erkennen von Phishing-Versuchen (einschliesslich Vishing, Smishing und Quishing) absolut (15,8\,\%) oder grösstenteils (73,7\,\%) sicherer zu fühlen. Besonders hervorgehoben wurden in den Freitextkommentaren die interaktiven Beispiele, das Quiz zu Beginn sowie die Möglichkeit, selbst zu prüfen, ob eine Nachricht echt oder gefälscht ist.
+
+Ein auffälliger Unterschied zwischen den beiden Halbklassen zeigte sich beim Umfang des Themenblocks MFA und Live-Phishing: Während in der ersten Halbklasse 75,0\,\% ($6/8$) diesen Teil als zu kurz empfanden, bewerteten in der zweiten Halbklasse 81,8\,\% ($9/11$) den Umfang als genau genug lang.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{@{}p{5.6cm}lccc@{}}
+        \toprule
+        \textbf{Bewertungskriterium} & \textbf{Antwortkategorie} & \textbf{HK 1} & \textbf{HK 2} & \textbf{Gesamt} \\
+        \midrule
+        \multirow{3}{*}{Verständlichkeit Skripttext} & Trifft voll zu & 3 & 7 & 10 (52,6\,\%) \\
+         & Trifft eher zu & 5 & 3 & 8 (42,1\,\%) \\
+         & Trifft eher nicht zu & 0 & 1 & 1 (5,3\,\%) \\
+        \midrule
+        \multirow{2}{*}{Umfang Teil MFA / Live-Phishing} & Genau genug lang & 2 & 9 & 11 (57,9\,\%) \\
+         & Zu kurz & 6 & 2 & 8 (42,1\,\%) \\
+        \midrule
+        \multirow{4}{*}{Sicherer im Erkennen von Phishing} & Ja, absolut & 0 & 3 & 3 (15,8\,\%) \\
+         & Ja, grösstenteils & 7 & 7 & 14 (73,7\,\%) \\
+         & Bereits vor Lektion sicher & 0 & 1 & 1 (5,3\,\%) \\
+         & Eher nicht & 1 & 0 & 1 (5,3\,\%) \\
+        \bottomrule
+    \end{tabular}
+    \caption{Auswertung der Befragung zur Unterrichtseinheit Phishing und MFA ($N = 19$; HK\,1: $n=8$, HK\,2: $n=11$).}
+    \label{tab:eval_phishing}
+\end{table}
+% ==============================================================================
+% KAPITEL 5: DISKUSSION
+% ==============================================================================
+\section{Diskussion}
+\label{sec:diskussion}
+
+\subsection{Interpretation der Evaluationsergebnisse}
+Die Ergebnisse der Befragungen ($N = 19$) belegen, dass der entwickelte Kurs \mbox{sowohl} inhaltlich als auch didaktisch als erfolgreich wahrgenommen wurde. Besonders \mbox{deutlich} wird der Mehrwert der interaktiven und praxisorientierten Elemente. Während \mbox{abstrakte} Konzepte wie der Zweierlogarithmus ($\log_2$) in der Formel $E = L \cdot \log_2(R)$ zunächst für einen Teil der Klasse ungewohnt waren, gaben letztlich 94,7\,\% ($18/19$) an, die \mbox{Berechnung} verstanden zu haben (26,3\,\% direkt, 68,4\,\% nach der Erklärung im \mbox{Unterricht}). Dies zeigt, dass sich mathematische Grundlagen der Informationssicherheit auch ohne \mbox{vertiefte} \mbox{Vorkenntnisse} vermitteln lassen, sofern sie schrittweise anhand konkreter Beispiele \mbox{hergeleitet} werden.
+
+\newpage
+
+Auch beim Thema Phishing zeigt sich ein klarer Lerneffekt: 89,5\,\% ($17/19$) fühlten sich nach der Lektion sicherer im Erkennen verschiedener Betrugsversuche. Interessant ist \mbox{zudem} der direkte Vergleich zwischen den beiden Halbklassen. Während in der \mbox{ersten} Halbklasse noch 75,0\,\% ($6/8$) den Abschnitt zu MFA und Live-Phishing als zu kurz \mbox{einstuften}, bewerteten in der zweiten Halbklasse 81,8\,\% ($9/11$) den Umfang als \mbox{angemessen}. Die gezielte Anpassung der Erklärungen nach dem ersten Durchgang führte somit \mbox{unmittelbar} zu einer besseren Nachvollziehbarkeit.
+
+Hinsichtlich der praktischen Verhaltensänderung gaben 63,2\,\% ($12/19$) an, ihre Passwort-Gewohnheiten anzupassen, während weitere 21,1\,\% ($4/19$) bereits zuvor auf Passwort-Manager und einzigartige Passwörter setzten. Lediglich 15,8\,\% ($3/19$) planten \mbox{keine} \mbox{Änderungen}, unter anderem mit der Begründung, \mbox{keinen} hohen Handlungsbedarf zu \mbox{sehen} oder sich auf familiäre Unterstützung zu verlassen. Dies verdeutlicht, dass \mbox{neben} \mbox{technischem} Wissen auch das persönliche Risikobewusstsein entscheidend für die \mbox{tatsächliche} Umsetzung im Alltag ist.
+
+\subsection{Methodische Grenzen der Evaluation}
+Bei der Einordnung der Resultate müssen zwei methodische Einschränkungen berücksichtigt werden:
+\begin{itemize}
+    \item \textbf{Stichprobengrösse:} Mit insgesamt $N = 19$ Teilnehmenden aus einer einzelnen Schulklasse lassen sich zwar deutliche Tendenzen erkennen, jedoch keine statistisch repräsentativen Aussagen für sämtliche Gymnasialklassen ableiten.
+    \item \textbf{Kurzfristige Selbsteinschätzung:} Die Befragungen fanden jeweils unmittelbar im Anschluss an die Unterrichtseinheiten statt. Ob die angekündigten Verhaltens-Änderungen (wie das Einrichten von \glslink{passkey}{Passkeys} oder die konsequente Nutzung \mbox{eines} \glslink{passwortmanager}{Passwort-Managers}) auch langfristig im Alltag beibehalten wurden, konnte im \mbox{zeitlichen} Rahmen dieser Arbeit nicht überprüft werden.
+\end{itemize}
+
+% ==============================================================================
+% KAPITEL 6: AUSBLICK
+% ==============================================================================
+\section{Ausblick}
+\label{sec:ausblick}
+
+Aufbauend auf den gesammelten Erfahrungen und den Rückmeldungen der Schülerinnen und Schüler ergeben sich mehrere Möglichkeiten zur Weiterentwicklung des Kurses:
+\begin{itemize}
+    \item \textbf{Erweiterung auf weitere Klassenstufen:  } Der Kurs könnte in weiteren \mbox{Klassen}, beispielsweise bereits in der 1. Klasse des Gymnasiums, durchgeführt werden, um eine breitere Datenbasis zu gewinnen und Jugendliche noch früher für digitale \mbox{Sicherheitsrisiken} zu sensibilisieren.
+    \item \textbf{Vertiefung praktischer Übungen:} In den offenen Rückmeldungen wurde \mbox{mehrfach} der Wunsch geäussert, noch mehr Beispiele selbst zu analysieren oder das Entwerfen eigener Phishing-Szenarien als Unterrichtinhalt zu behalten, \mbox{welches} nach der ersten Halbklasse entfernt wurde. Eine Ausweitung auf eine dritte \mbox{Lektion} \mbox{würde} mehr Raum für solche praktischen Gruppenarbeiten und \mbox{vertiefte} \mbox{Diskussionen} zu aktuellen Themen wie KI-gestütztem Betrug oder Deepfakes \mbox{bieten}.
+    \item \textbf{Langzeit-Evaluation:} Durch eine erneute, kurze Nachbefragung einige Monate nach dem Unterricht liesse sich untersuchen, wie nachhaltig das erworbene Wissen und die umgesetzten Schutzmassnahmen im Alltag wirken.
+\end{itemize}
+
+% ==============================================================================
+% KAPITEL 7: FAZIT
+% ==============================================================================
+\section{Fazit}
+\label{sec:fazit}
+
+Im Rahmen dieser Maturitätsarbeit wurde ein praxisnaher Cybersicherheitskurs zu den Themen Passwortsicherheit und Phishing entwickelt, im Unterricht mit zwei Halbklassen durchgeführt und anschliessend evaluiert.
+
+Die Arbeit zeigt, dass sich komplexe Themen der IT-Sicherheit, von der \mbox{mathematischen} Passwort-Entropie über Credential Stuffing bis hin zu modernen Adversary-in-the-Middle-Attacks und Passkeys, verständlich und motivierend in den Gymnasialunterricht \mbox{integrieren} lassen. Entscheidend für den Lernerfolg erwies sich die Kombination aus \mbox{einem} klar strukturierten Unterrichtsskript, anschaulichen Visualisierungen, interaktiven Web-Tools sowie realitätsnahen Alltagsbeispielen. Die Evaluation bestätigt, dass der Kurs \mbox{sowohl} das fachliche Verständnis als auch das Sicherheitsbewusstsein der Teilnehmenden deutlich stärken konnte.
+
+Gleichzeitig verdeutlichte der Perspektivenwechsel vom Schüler zur Lehrperson, wie \mbox{wichtig} eine sorgfältige Auswahl der Unterrichtsinhalte, realistisches Zeitmanagement und das Eingehen auf spontane Rückfragen im Klassenzimmer sind. Angesichts der stetig wachsenden Bedrohungslage durch KI-gestützte Angriffe leisten solche praxisorientierten Unterrichtseinheiten einen wichtigen Beitrag, um Jugendliche zu einem kritischen und sicheren Umgang mit digitalen Diensten zu befähigen.
+
+% ==============================================================================
+% VERZEICHNISSE & ANHÄNGE
+% ==============================================================================
+\newpage
+\pagenumbering{gobble}
+\appendix
+\renewcommand{\thesubsection}{\Alph{subsection}}
+
+\section{Anhänge}
+\label{sec:anhaenge}
+
+\subsection{Fragebögen der Unterrichtsevaluation}
+\label{app:frageboegen}
+\subsubsection{Fragebogen Passwortsicherheit}
+\includepdf[pages=-, scale=0.85]{Umfragen/Schüler-Feedback Unterrichtseinheit und Skript Passwortsicherheit (1).pdf}
+\subsubsection{Fragebogen Phishing}
+\includepdf[pages=-, scale=0.85]{Umfragen/Schüler-Feedback Unterrichtseinheit und Skript Phishing (1).pdf}
+
+\subsection{Unterrichtspräsentationen und eingesetzte Werkzeuge}
+\label{app:tools}
+\subsubsection{Präsentation Passwortsicherheit \& Entropie}
+\includepdf[pages=-, scale=0.85]{präsentation_passwortsicherheit_entropie.pdf}
+\subsubsection{Präsentation Phishing}
+\includepdf[pages=-, scale=0.85]{Präsentation_phishing.pdf}
+\subsection{Eingesetzte Online-Werkzeuge}
+Für die interaktive Gestaltung der Unterrichtseinheiten sowie für die praktischen Übungsphasen wurden verschiedene webbasierte Werkzeuge eingesetzt:
+
+\begin{itemize}
+    \item \textbf{Interaktiver Entropie-Rechner:} Zur Veranschaulichung der mathematischen Grundlagen wurde eine eigene Webanwendung entwickelt (\url{https://entropy-calculator.laurinott.ch/}). Damit lassen sich die Passwortlänge $L$, die Zeichensatzgrösse $R$ sowie verschiedene Angriffsgeschwindigkeiten variieren, um die resultierende Shannon-Entropie $E$, den Suchraum $N = R^L$ und die geschätzte Knackdauer direkt zu beobachten.
+    \item \textbf{Passwort-Stärketest:} Auf der Schweizer Plattform \href{https://www.passwortcheck.ch/}{passwortcheck.ch} konnten fiktive Passwortmuster lokal im Browser auf ihre Widerstandsfähigkeit gegenüber Wörterbuch- und Brute-Force-Angriffen getestet werden.
+    \item \textbf{Datenleck-Überprüfung:} Mithilfe von \href{https://haveibeenpwned.com/}{Have I Been Pwned} wurde anhand bekannter, geleakter Passwörter sowie einer freiwilligen Prüfung der eigenen E-Mail-Adresse die Relevanz von Credential Stuffing verdeutlicht.
+    \item \textbf{Diceware-Wortliste:} Für die Generierung zufälliger Passphrasen kam die englischsprachige Wortliste der Electronic Frontier Foundation ($W = 7\,776$ Wörter) zum Einsatz (\url{https://github.com/dys2p/wordlists-de/blob/main/de-7776-v1-diceware.txt}).
+    \item \textbf{Google Phishing Quiz:} Als interaktiver Einstieg in die zweite Doppelstunde diente der Phishing-Simulator von Google (\url{https://phishingquiz.withgoogle.com/}), mit dem typische Täuschungsmerkmale anhand realitätsnaher Fallbeispiele trainiert wurden.
+    \item \textbf{Vertiefung und Vorfallmeldung:} Als spielerischer Zusatz zur Reflexion widersprüchlicher Passwortregeln wurde \href{https://neal.fun/password-game/}{The Password Game} bereitgestellt. Für den Notfallplan im Skript (Aufgabe~11) wurden zudem die offiziellen Schweizer Meldeplattformen des Bundesamts für Cybersicherheit (\url{https://report.ncsc.admin.ch/}) sowie \url{https://www.antiphishing.ch/} eingebunden.
+\end{itemize}
+
+\newpage
+\subsection{Unterrichtsskript und Übungsaufgaben}
 \label{sec:skript}
+\begingroup
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\let\origsubsection\subsection
+\let\origsubsubsection\subsubsection
+\let\section\origsubsubsection
+\let\subsection\subsubsubsection
+\let\subsubsection\paragraph
 
 \input{MaturaSkript.tex}
+
+\endgroup
+
+% --- SELBSTSTÄNDIGKEITSERKLÄRUNG ---
+\newpage
+\subsection{Selbstständigkeitserklärung}
+
+Ich bestätige, die vorliegende Maturitätsarbeit selbstständig und ohne Benutzung anderer als der angegebenen Quellen oder Hilfsmittel verfasst zu haben. Alle Stellen, die wörtlich oder sinngemäss aus Quellen entnommen wurden, sind als solche kenntlich gemacht.
+
+Bei der Erstellung dieser Arbeit wurden KI-basierte Werkzeuge (insbesondere Sprachmodelle wie ChatGPT/Gemini sowie DALL-E) unterstützend eingesetzt, namentlich zur Ideenfindung, zur sprachlichen Überarbeitung und Glättung einzelner Textpassagen, zur Unterstützung bei der LaTeX- und TikZ-Formatierung sowie zur Generierung einzelner Illustrationsgrafiken im Unterrichtsskript (entsprechend gekennzeichnet). Sämtliche Inhalte wurden eigenständig geprüft, überarbeitet und verantwortet.
+
+\vspace{2cm}
+\noindent Winterthur, 4. Januar 2027 \hfill \rule{6.5cm}{0.4pt}\\
+\hspace*{\fill} Laurin Ott
 
 % --- LITERATURVERZEICHNIS
 \newpage
 \raggedright
 \printbibliography[heading=bibintoc,title={Literaturverzeichnis}]
 
+\listoffigures
+\addcontentsline{toc}{section}{Abbildungsverzeichnis}
+
 \vspace{1.5cm}
+\listoftables
+\addcontentsline{toc}{section}{Tabellenverzeichnis}
+\newpage
 
 % --- Akronyme ---
 \printglossary[type=\acronymtype, title=Akronyme]
-
-\newpage
+\vspace{1.5cm}
 % --- GLOSSAR ---
 \printglossary[title=Glossar]
 

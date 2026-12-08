@@ -5,6 +5,8 @@
 \usepackage[ngerman]{babel}
 \usepackage{lmodern}
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, decorations.pathreplacing}
 
 % --- CSQUOTES (Vom Biblatex-Paket empfohlen) ---
 \usepackage{csquotes}
@@ -30,6 +32,16 @@
     left=4mm, right=4mm, top=3mm, bottom=3mm
 }
 
+\newtcolorbox{solutionbox}[1][Lösung]{
+    colback=green!5!white,
+    colframe=green!50!black,
+    fonttitle=\bfseries,
+    title={#1},
+    arc=2mm,
+    boxrule=0.8pt,
+    left=4mm, right=4mm, top=3mm, bottom=3mm
+}
+
 \newtcolorbox{emailbox}[1][]{
     colback=red!4!white,
     colframe=red!65!black,
@@ -42,6 +54,8 @@
 
 % --- FARBEN & VERLINKUNGEN ---
 \usepackage{xcolor}
+\definecolor{maincolor}{RGB}{30, 58, 138}
+\definecolor{accentcolor}{RGB}{13, 148, 136}
 \usepackage[colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, citecolor=blue!60!black]{hyperref}
 
 % --- CLEVEREF (MUSS NACH HYPERREF GELADEN WERDEN) ---
@@ -117,28 +131,109 @@
 \label{sec:passwortsicherheit}
 
 \subsection{Einleitung}
-In fast allen IT-Systemen bilden \glslink{passwort}{Passwörter} die erste Hürde gegen unbefugten Zugriff. In der Praxis zeigt sich jedoch immer wieder, dass schwache, kompromittierte oder mehrfach genutzte \glslink{passwort}{Passwörter} eine der grössten Sicherheitslücken darstellen. Dieses Skript gibt einen Überblick über die mathematischen Grundlagen der \gls{passwort}-Stärke und fasst die aktuellen Empfehlungen zur Absicherung digitaler Identitäten zusammen \cite{nist2025}.
+\glslink{passwort}{Passwörter} bilden meist die erste Verteidigungslinie für unsere digitalen Konten. Weil \mbox{jedoch} viele Nutzer schwache oder mehrfach verwendete \glslink{passwort}{Passwörter} einsetzen, \mbox{entstehen} im Alltag immer wieder gravierende Sicherheitslücken. Dieser Teil des Skripts \mbox{vermittelt} die mathematischen Grundlagen zur Bewertung der Passwortstärke und fasst die \mbox{wichtigsten} Regeln zum Schutz der eigenen Online-Identität zusammen. \cite{nist2025}
 
 \subsection{Grundlegende Begriffe und Angriffsarten}
-In der Authentisierung und \gls{passwort}-Sicherheit spielen verschiedene Konzepte und Bedrohungen eine entscheidende Rolle. Neben dem rein mathematischen \gls{bruteforce} nutzen Angreifer in der Praxis sehr häufig einen \glslink{dictionaryattack}{Wörterbuchangriff}, bei dem gezielt Listen mit geläufigen Wörtern, Namen und bekannten Daten \mbox{durchprobiert} werden. Um diesen \mbox{Methoden} zu entgehen, ist eine hohe \gls{entropie} entscheidend. \\ Zusätzlich erhöht moderne \gls{mfa} (z. B. eine Bestätigung direkt auf dem Smartphone) die Sicherheit deutlich, da ein Passwort allein meist nicht mehr ausreicht.
- 
+
+In der \gls{passwort}-Sicherheit spielen verschiedene Konzepte und Bedrohungen eine entscheidende Rolle. Neben dem rein mathematischen \gls{bruteforce} nutzen Angreifer in der Praxis sehr häufig einen \glslink{dictionaryattack}{Wörterbuchangriff}, bei dem gezielt Listen mit geläufigen Wörtern, Namen und bekannten Daten durchprobiert werden.
+
+Eine Kombination aus beiden Methoden bilden \glslink{hybridattack}{hybride Angriffe}, bei denen Wörterbuchwörter mit typischen menschlichen Mustern ergänzt werden (z.\,B. Grossbuchstabe am Anfang, eine Jahreszahl und ein Ausrufezeichen am Ende wie \texttt{Passwort1234!}, vgl. \cref{fig:suchraum_angriffe}). Um diesen Methoden zu entgehen, ist eine hohe \gls{entropie} entscheidend.
+
+Eine weitere weitverbreitete Methode ist das sogenannte \gls{credentialstuffing}. Dabei probieren Angreifer keine zufälligen Zeichenketten oder Wörterbuchlisten aus, sondern nutzen Zugangsdaten (Kombinationen aus Benutzername/E-Mail-Adresse und \gls{passwort}), die bei früheren \glslink{datenleck}{Datenlecks} anderer Webseiten gestohlen und im Internet veröffentlicht wurden. Da viele Menschen dasselbe \gls{passwort} für mehrere Dienste wiederverwenden, testen automatisierte Programme diese geleakten Zugangsdaten massenhaft bei anderen Online-Diensten (z.\,B. Online-Shops, Streaming-Portalen oder E-Mail-Anbietern). Selbst ein mathematisch starkes \gls{passwort} mit hoher \gls{entropie} bietet in diesem Fall keinen Schutz mehr, sobald es einmal kompromittiert wurde.
+
+Zusätzlich erhöht moderne \gls{mfa} (z.\,B. eine Bestätigung direkt auf dem Smartphone) die Sicherheit deutlich, da ein \gls{passwort} allein, gerade bei gestohlenen Zugangsdaten, meist nicht mehr ausreicht.
+\vspace{0.5em}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[font=\sffamily\small, >=Latex, scale=0.72, transform shape]
+        % 1. Aussen: Gesamter Suchraum (Brute-Force)
+        \draw[very thick, maincolor, fill=blue!4] (0,0) ellipse (5.4cm and 2.3cm);
+        \begin{scope}
+            \clip (0,0) ellipse (5.4cm and 2.3cm);
+            \draw[step=0.45cm, maincolor!15, thin] (-5.5,-2.4) grid (5.5,2.4);
+        \end{scope}
+
+        % 2. Mitte: Hybrider Angriff (erweitert den Dictionary-Bereich)
+        \draw[very thick, orange!85!black, fill=orange!12] (-1.6, -0.1) ellipse (2.6cm and 1.45cm);
+
+        % 3. Innen: Dictionary Attack (reine Wörter)
+        \draw[very thick, accentcolor, fill=teal!18] (-2.2, -0.15) ellipse (1.35cm and 0.75cm);
+        \foreach \x/\y in {-2.6/0.05, -2.2/0.25, -1.8/0.0, -2.4/-0.3, -1.9/-0.35, -2.1/-0.05} {
+            \fill[accentcolor] (\x,\y) circle (1.8pt);
+        }
+
+        % Beschriftung links oben: Dictionary Attack
+        \node[align=right, anchor=east, accentcolor] (dict) at (-4.3, 2.55) {
+            \textbf{1. Dictionary Attack}\\
+            \footnotesize prüft nur bekannte Wörter\\
+            \footnotesize (z.\,B. \texttt{passwort})
+        };
+        \draw[->, very thick, accentcolor, shorten >=2pt] (dict.south east) -- (-2.7, 0.5);
+
+        % Beschriftung links unten: Hybrider Angriff
+        \node[align=right, anchor=east, orange!85!black] (hybrid) at (-4.3, -2.45) {
+            \textbf{2. Hybrider Angriff}\\
+            \footnotesize ergänzt Wörter um Muster\\
+            \footnotesize (z.\,B. \texttt{Passwort1234!})
+        };
+        \draw[->, very thick, orange!85!black, shorten >=2pt] (hybrid.north east) -- (-0.6, -1.35);
+
+        % Beschriftung rechts oben: Brute-Force-Angriff
+        \node[align=left, anchor=west, maincolor] (brute) at (4.3, 2.55) {
+            \textbf{3. Brute-Force-Angriff}\\
+            \footnotesize durchsucht systematisch den\\
+            \footnotesize gesamten Suchraum $N = R^L$
+        };
+        \draw[->, very thick, maincolor, shorten >=2pt] (brute.south west) -- (3.5, 1.55);
+    \end{tikzpicture}
+    \small{\caption[Suchraum und Angriffsarten]{Abdeckung des Suchraums nach Angriffsart: Der Dictionary Attack prüft nur reine Wörterbuch-Einträge, der hybride Angriff erweitert diesen Bereich um typische menschliche Muster, und Brute-Force durchsucht im schlimmsten Fall den gesamten Suchraum $N = R^L$.}}
+    \label{fig:suchraum_angriffe}
+\end{figure}
+
 \subsection{Mathematische Grundlage: Die Passwort-Entropie}
 \label{subsec:entropie}
-Die Stärke eines \gls{passwort}s beschreibt die \glslink{entropie}{Shannon-Entropie (E)} seines Erzeugungsverfahrens. Sie beschreibt den Grad der Zufälligkeit bei der Erstellung eines Passworts und wird in der Einheit \gls{bit} angegeben. Ein \gls{bit} entspricht dabei einer binären Entscheidung (1/0), die ein Computer benötigt, um den \mbox{möglichen} \gls{suchraum} Schritt für Schritt \\ einzuschränken. Unter der Bedingung, dass alle Zeichen völlig zufällig und unabhängig voneinander gewählt werden (wie bei der Generierung durch einen \gls{passwortmanager}), berechnet sich die \gls{entropie} wie folgt:    
-$$N=R^L$$
+
+\subsubsection{Zeichensatz und Suchraum}
+Um die Widerstandsfähigkeit eines \gls{passwort}s zu berechnen, betrachtet man zunächst den verfügbaren \textbf{Zeichensatz} $R$. Damit ist die Menge aller erlaubten Zeichen gemeint, aus denen ein einzelnes Zeichen ausgewählt werden kann, beispielsweise nur die 26 Klein-Buchstaben ($R = 26$), Gross- und Kleinbuchstaben zusammen ($R = 52$) oder alle \mbox{druckbaren} ASCII-Zeichen inklusive Zahlen und Sonderzeichen ($R = 94$).
+
+Besteht ein Passwort aus $L$ unabhängig und zufällig gewählten Zeichen aus einem \mbox{Zeichensatz} der Grösse $R$, gibt es für jede Position $R$ Möglichkeiten. Die Gesamtzahl aller möglichen Kombinationen, der sogenannte \textbf{\gls{suchraum}} $N$, wächst daher exponentiell mit der Länge:
+$$N = R^L$$
+
+\textbf{Anschauliches Beispiel:} Besteht der Zeichensatz nur aus den drei Buchstaben \texttt{A}, \texttt{B} und \texttt{C} ($R = 3$) und hat das Passwort die Länge $L = 5$, existieren insgesamt $N = 3^5 = 243$ mögliche Kombinationen (von \texttt{AAAAA} bis \texttt{CCCCC}).
+
+\subsubsection{Entropie und die Einheit Bit}
+Die Stärke eines \gls{passwort}s beschreibt die \glslink{entropie}{Shannon-Entropie ($E$)} seines Erzeugungs-Verfahrens. Sie gibt an, \textbf{wie schwer ein Passwort zu erraten ist, wenn ein \mbox{Angreifer} das Verfahren kennt, mit dem es erzeugt wurde} (z.\,B. Zufallsgenerator mit \mbox{bekanntem} Zeichensatz oder eine Diceware-Wortliste).
+
+Die Entropie wird in der Einheit \gls{bit} angegeben. Ein \gls{bit} entspricht dabei einer \mbox{binären} Ja-Nein-Entscheidung ($1/0$), wie sie bei einem fairen Münzwurf entsteht. Mit jedem \mbox{zusätzlichen} Bit verdoppelt sich die Anzahl möglicher Kombinationen ($N$), das Erraten wird also doppelt so schwierig.
+
+\textbf{Achtung vor einem häufigen Denkfehler:} Doppelte Entropie bedeutet \textbf{nicht} \mbox{doppelten} Schutz, sondern eine \textbf{Quadrierung des Suchraums}! Während ein \mbox{einzelnes} Bit mehr den Suchraum verdoppelt, wächst er bei einer Verdopplung der Bit-Zahl von $20\text{ Bit}$ ($2^{20} \approx 1{,}05 \cdot 10^6$ Möglichkeiten) auf $40\text{ Bit}$ ($2^{40} \approx 1{,}1 \cdot 10^{12}$ Möglichkeiten) um mehr als das Millionenfache.
+
+Unter der Bedingung, dass alle Zeichen völlig zufällig und unabhängig voneinander \mbox{gewählt} werden (wie bei der Generierung durch einen \gls{passwortmanager}), berechnet sich die \gls{entropie} mit dem Zweierlogarithmus ($\log_2$):
 $$E = \log_2(N) = \log_2(R^L) = L \cdot \log_2(R)$$
-Für \gls{passphrase}n gilt die Formel:
+
+Für \gls{passphrase}n aus zufällig gewählten Wörtern gilt analog:
 $$N = W^L$$
 $$E = \log_2(N) = \log_2(W^L) = L \cdot \log_2(W)$$
+
 \begin{itemize}
-    \item $N$: Anzahl der möglichen Zeichen Kombinationen für das \gls{passwort} oder Wörter Kombinationen für die \gls{passphrase} (\gls{suchraum}).
-    \item $E$: \gls{entropie} in \gls{bit} (Mass für die Stärke des \gls{passwort}s).
+    \item $N$: Anzahl der möglichen Zeichenkombinationen für das \gls{passwort} oder Wörter-Kombinationen für die \gls{passphrase} (\gls{suchraum}).
+    \item $E$: \gls{entropie} in \gls{bit} (Mass für die Unvorhersagbarkeit des Erzeugungsverfahrens).
     \item $L$: Die Länge des \gls{passwort}s (Anzahl der verwendeten Zeichen) oder die Länge der \gls{passphrase} (Anzahl der verwendeten Wörter).
-    \item $R$: Die Grösse des verfügbaren Zeichensatzes (z.\,B. Kleinbuchstaben, \\ Grossbuchstaben, Zahlen, Sonderzeichen).
-    \item $W$: Die Anzahl der Wörter in dem Wörterbuch.
+    \item $R$: Die Grösse des verfügbaren Zeichensatzes (Anzahl verschiedener Zeichen).
+    \item $W$: Die Anzahl der Wörter in der verwendeten Wortliste (z.\,B. $W = 7776$ bei Diceware).
 \end{itemize}
-Wichtig ist, dass diese Formel echte Zufallsauswahl voraus setzt. Selbst gewählte \\ \glslink{passwort}{Passwörter} (wie z. B. Sommer2026!) besitzen eine deutlich geringere \gls{entropie}, da \\ menschliche Eingaben meist vorhersehbaren Mustern folgen und dadurch der tatsächliche \gls{suchraum} für Angreifer stark schrumpft. Das Gleiche gilt für \gls{passphrase}n, \gls{passphrase}n sind mehrere zufällige Wörter, die zu einer langen Wörterkette kombiniert werden. 
-\subsubsection{Beispielrechnung}
+
+\textbf{Warum gibt man die Entropie in Bit an statt einfach $N = R^L$ zu verwenden?}
+\begin{enumerate}
+    \item \textbf{Handliche Zahlen:} Ein Suchraum von $2^{128} \approx 3{,}4 \cdot 10^{38}$ Kombinationen ist schwer zu lesen und zu vergleichen, die Angabe $128\text{ Bit}$ ist dagegen sofort erfassbar.
+    \item \textbf{Addition statt Multiplikation:} Unabhängige Bestandteile eines Passworts lassen sich in Bit einfach addieren. Ein Passwort aus 4 \glslink{diceware}{Diceware}-Wörtern (je $\approx 12{,}9\text{ Bit}$) und einer zusätzlichen Zufallsziffer ($\approx 3{,}3\text{ Bit}$) hat insgesamt rund $4 \cdot 12{,}9 + 3{,}3 \approx 55\text{ Bit}$. Mit $N$ müsste man unhandliche Produkte bilden.
+    \item \textbf{Vergleichbarkeit über verschiedene Verfahren:} Die Formel $R^L$ passt nur auf Passwörter der Form $L$ Zeichen aus einem Alphabet der Grösse $R$. Passphrasen, PINs oder kryptografische Schlüssel (z.\,B. AES-128 oder 256-Bit-Schlüssel) sind völlig anders aufgebaut. In Bit lassen sie sich alle auf derselben Skala vergleichen.
+    \item \textbf{Direkte Interpretation:} $n\text{ Bit}$ bedeutet anschaulich, dass das Passwort genauso schwer zu erraten ist wie das Ergebnis von $n$ fairen Münzwürfen hintereinander.
+\end{enumerate}
+
+Wichtig ist, dass diese Formeln eine echte Zufallsauswahl voraussetzen. Selbst gewählte \glslink{passwort}{Passwörter} (wie z.\,B. \texttt{Passwort1234!}) besitzen eine deutlich geringere effektive \gls{entropie}, da menschliche Eingaben vorhersehbaren Mustern folgen und dadurch der tatsächliche \gls{suchraum} für Angreifer stark schrumpft. Dasselbe gilt für selbst ausgedachte Sätze im Vergleich zu zufällig gewählten \gls{passphrase}n.
+
 \begin{itemize}
     \item \textbf{8 Zeichen (nur Kleinbuchstaben):} Bei $L = 8$ und einem Zeichensatz von $R = 26$ ergibt sich eine \gls{entropie} von:
     \[
@@ -170,18 +265,61 @@ In \cref{tab:entropie_vergleich} sind die \gls{entropie}-Werte für verschiedene
     \caption{Vergleich der \gls{passwort}-\gls{entropie} für verschiedene Längen und Zeichensätze.}
     \label{tab:entropie_vergleich}
 \end{table}
+\newpage
 
 \subsubsection{Fazit der Berechnung}
-Weil die Anzahl der möglichen Kombinationen ($N = R^L$) exponentiell mit der Länge ($L$) wächst, erhöht jedes zusätzliche Zeichen die Sicherheit drastisch. Die \gls{entropie} ($E = L \cdot \log_2(R)$) wächst zwar linear mit der Länge und nur logarithmisch mit der Zeichensatzauswahl ($R$). Für die Praxis bedeutet das aber, ein längeres \gls{passwort} bietet um ein Vielfaches mehr Schutz als das krampfhafte Einfügen von Sonderzeichen in ein zu kurzes \gls{passwort}. Zudem schützt eine ausreichende Länge in Kombination mit Zufall effektiv vor \gls{dictionaryattack}s.
+Weil die Anzahl der möglichen Kombinationen ($N = R^L$) exponentiell mit der \mbox{Länge} ($L$) wächst, erhöht jedes zusätzliche Zeichen die Sicherheit drastisch. Die \gls{entropie} ($E = L \cdot \log_2(R)$) wächst zwar linear mit der Länge und nur logarithmisch mit der Zeichen-Satzauswahl ($R$). Für die Praxis bedeutet das aber, ein längeres \gls{passwort} bietet um ein Vielfaches mehr Schutz als das krampfhafte Einfügen von Sonderzeichen in ein zu kurzes \gls{passwort}. Zudem schützt eine ausreichende Länge in Kombination mit Zufall effektiv vor \glslink{dictionaryattack}{Wörterbuchangriffen}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[font=\sffamily\small, >=Latex]
+        % Links: Exponentiell N = R^L
+        \begin{scope}
+            % Achsen
+            \draw[->, thick] (0,0) -- (4.8,0) node[below, font=\footnotesize] {Länge $L$};
+            \draw[->, thick] (0,0) -- (0,3.8) node[above, font=\footnotesize] {Suchraum $N = R^L$};
+
+            % Kurve
+            \draw[ultra thick, maincolor, domain=0:4.2, smooth, samples=80] 
+                plot (\x, {0.14 * exp(0.75 * \x)});
+
+            % Text sauber links oben ohne Berührung der Achse oder Kurve
+            \node[maincolor, align=left, anchor=north west, font=\footnotesize] at (0.25, 3.7) {
+                \textbf{Exponentielles Wachstum}\\
+                explodiert mit jedem\\
+                zusätzlichen Zeichen
+            };
+        \end{scope}
+
+        % Rechts: Linear E = L * log2(R)
+        \begin{scope}[xshift=7.4cm]
+            % Achsen
+            \draw[->, thick] (0,0) -- (4.8,0) node[below, font=\footnotesize] {Länge $L$};
+            \draw[->, thick] (0,0) -- (0,3.8) node[above, font=\footnotesize] {Entropie $E = L \cdot \log_2(R)$};
+
+            % Gerade
+            \draw[ultra thick, accentcolor] (0,0) -- (4.3, 3.2);
+
+            % Text sauber links oben ohne Berührung der Achse oder Geraden
+            \node[accentcolor, align=left, anchor=north west, font=\footnotesize] at (0.25, 3.7) {
+                \textbf{Lineares Wachstum}\\
+                $\log_2$ macht die Kurve\\
+                zu einer Geraden
+            };
+        \end{scope}
+    \end{tikzpicture}
+    \caption[Exponentielles Wachstum des Suchraums vs. lineares Wachstum der Entropie]{Gegenüberstellung in Abhängigkeit der Passwortlänge $L$: Der Suchraum $N = R^L$ wächst exponentiell (links), während die Entropie $E = \log_2(R^L) = L \cdot \log_2(R)$ linear wächst (rechts).}
+    \label{fig:exp_vs_lin}
+\end{figure}
 
 \newpage
 
 \subsection{Aktuelle Richtlinien und Best Practices}
 Moderne Richtlinien haben sich von alten Regeln verabschiedet. Heute gelten folgende Hauptempfehlungen:
 \begin{enumerate}
-    \item \textbf{Länge vor Komplexität:} Bevorzugung von \gls{passphrase}n aus mehreren \mbox{zufälligen} Wörtern. Selbst wenn Angreifer raffinierte Wörterbuchangriffe oder Kombinationen ausprobieren, bricht ein System bei langen \gls{passphrase}n \mbox{(oft auch ohne erzwungene Sonderzeichen)} ein, weil die schiere Länge den Suchraum unknackbar macht (bei einer \gls{diceware} von 7776 Wörtern wird eine \\ \gls{entropie} von über 80 \gls{bit} ab 7 rein zufällig gewählten Wörtern erreicht). (3.1.1.2 \cite{nist2025})
-    \item \textbf{Keine wiederholte Nutzung von \glslink{passwort}{Passwörtern}:} Jedes Konto sollte ein \mbox{einzigartiges} \gls{passwort} besitzen, um die Risiken bei \gls{datenleck}s zu minimieren. (3.1.1.2 \cite{nist2025})
-    \item \textbf{Vermeidung von \gls{passwort}-Änderungen ohne Anlass:} Regelmässige \mbox{erzwungene} \gls{passwort}-Änderungen erhöhen die Wahrscheinlichkeit, dass Nutzer schwächere \glslink{passwort}{Passwörter} wählen oder diese aufschreiben. Nur bei Verdacht auf Kompromittierung sollte ein \gls{passwort} geändert werden.   (3.1.1.2 \cite{nist2025})
+    \item \textbf{Länge vor Komplexität:} Bevorzugung von \gls{passphrase}n aus mehreren \mbox{zufälligen} Wörtern. Selbst wenn Angreifer raffinierte Wörterbuchangriffe oder Kombinationen ausprobieren, bricht ein System bei langen Passphrasen \mbox{(oft auch ohne erzwungene Sonderzeichen)} ein, weil die schiere Länge den Suchraum unknackbar macht (bei einer \gls{diceware} von 7776 Wörtern wird eine \\ \gls{entropie} von über 80 \gls{bit} ab 7 rein zufällig gewählten Wörtern erreicht). (3.1.1.2 \cite{nist2025})
+    \item \textbf{Keine wiederholte Nutzung von \glslink{passwort}{Passwörtern}:} Jedes Konto sollte ein \mbox{einzigartiges} \gls{passwort} besitzen, um die Risiken bei \gls{datenleck}s zu minimieren. (3.1.1.2.4 \cite{nist2025})
+    \item \textbf{Vermeidung von \gls{passwort}-Änderungen ohne Anlass:} Regelmässige \mbox{erzwungene} \gls{passwort}-Änderungen erhöhen die Wahrscheinlichkeit, dass Nutzer schwächere \glslink{passwort}{Passwörter} wählen oder diese aufschreiben. Nur bei Verdacht auf Kompromittierung sollte ein \gls{passwort} geändert werden. (3.1.1.2 \cite{nist2025})
     \item \textbf{Einsatz von \gls{passwortmanager}n:} Generierung und Verwaltung einzigartigen \mbox{\glslink{passwort}{Passwörtern}}. (3.1.1.2 \cite{nist2025})
     \item \textbf{Aktivierung von \gls{mfa}:} Einrichtung eines zweiten Faktors (z.\,B. aufs \mbox{Smartphone}). (2.1 und 2.2 \cite{nist2025})
 \end{enumerate}
@@ -218,11 +356,146 @@ Um sich vor \gls{phishing}-Angriffen zu schützen, gelten im Rahmen der IT-Siche
 
 \begin{enumerate}
     \item \textbf{Kritische Hürden bewahren:} Niemals unüberlegt auf Links klicken oder \mbox{Anhänge} von unbekannten Absendern öffnen. \cite{cisaphishingpostcard}\cite{bacsphishing}
-    \item \textbf{Absender und URLs genau prüfen:} Auf Unstimmigkeiten in E-Mail-Adressen (z. B. Buchstabendreher in Domains (\gls{typosquatting})) achten. \cite{cisaphishingpostcard}\cite{bacsphishing}
-    \item \textbf{\gls{mfa} nutzen:} \gls{mfa} ist extrem effektiv, da \glslink{passwort}{Passwörter} alleine für eine Übernahme meist nicht ausreichen. Selbst wenn ein Opfer sein \gls{passwort} auf einer \gls{phishing}-Webseite eingibt, wird der Zugriff erschwert, da der zweite Faktor fehlt. Standard-\gls{mfa} bietet jedoch keinen absoluten Schutz vor \gls{livephishing}. \cite{cisaphishingpostcard}
+    \item \textbf{Absender und URLs genau prüfen (Aufbau einer Domain):} Um gefälschte Webseiten zu erkennen, muss man verstehen, welcher Teil einer Internetadresse (URL) tatsächlich die Identität des Anbieters beweist (\cref{fig:domain_aufbau}). Eine Domain setzt sich von rechts nach links aus der \textbf{Top-Level-Domain (TLD)} (z.\,B. \texttt{.ch} oder \texttt{.com}), der eigentlichen \textbf{Second-Level-Domain} (z.\,B. \texttt{sbb}) sowie optionalen \textbf{Subdomains} (z.\,B. \texttt{www.}) zusammen:
+        \begin{itemize}
+            \item \textbf{Die Hauptdomain gehört dem legitimen Anbieter:} Nur die \mbox{Kombination} aus Second-Level-Domain und TLD unmittelbar vor dem ersten einfachen Schrägstrich (\texttt{/}) ist die offiziell registrierte Hauptdomain. Jede Domain wird weltweit nur einmal vergeben,ausschliesslich der rechtmässige Anbieter (z.\,B. die SBB bei \texttt{sbb.ch}) besitzt diese Adresse.
+            \item \textbf{Subdomains sind frei wählbar:} Alles, was links von der Hauptdomain durch Punkte abgetrennt steht, kann der Inhaber einer Domain beliebig benennen. Angreifer registrieren deshalb eine eigene Domain (z.\,B. \texttt{ticket-service.com}) und setzen den Namen eines bekannten Unternehmens als Subdomain davor (\texttt{www.sbb.ch.ticket-service.com}), um Vertrauen vorzutäuschen.
+            \item \textbf{Ähnliche Domains (\gls{typosquatting}):} Ebenso registrieren Angreifer eigene Hauptdomains, die der echten Adresse zum Verwechseln ähnlich sehen (z.\,B. \texttt{gaIxus.ch} mit grossem I statt kleinem l, \texttt{mircosoft.com} oder \texttt{sbb.com}). Auch hier gilt: Stimmt die Hauptdomain nicht exakt mit der offiziellen Adresse des Anbieters überein, handelt es sich nicht um dessen Webseite. \cite{cisaphishingpostcard,bacsphishing}
+        \end{itemize}
+
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[
+                font=\small,
+                urlpart/.style={font=\normalsize\ttfamily, inner sep=1pt, outer sep=0pt, anchor=base west},
+                bracebot/.style={decorate, decoration={brace, mirror, amplitude=5pt}, thick},
+                bracetop/.style={decorate, decoration={brace, amplitude=5pt}, thick},
+                lblbot/.style={below=6pt, align=center},
+                lbltop/.style={above=6pt, align=center}
+            ]
+                % URL-Bausteine mit längerer Second-Level-Domain
+                \node[urlpart] (prot) at (0,0) {https://};
+                \node[urlpart, right=2pt of prot, gray!80!black] (sub) {www.sbb.ch.};
+                \node[urlpart, right=2pt of sub, red!75!black] (dom) {\textbf{ticket-service.}};
+                \node[urlpart, right=1pt of dom, red!75!black] (tld) {\textbf{com}};
+                \node[urlpart, right=2pt of tld] (ord) {/login/};
+                \node[urlpart, right=2pt of ord] (dat) {index.html};
+
+                % Oben: Klammer sauber über die gesamte Hauptdomain gehoben
+                \draw[bracetop, red!75!black] ([yshift=3pt]dom.north west) -- ([yshift=3pt]tld.north east)
+                    node[midway, lbltop, red!75!black] {\textbf{Registrierte Hauptdomain}};
+
+                % Unten: Einheitliche Klammern mit viel Platz
+                \draw[bracebot] (prot.south west) -- (prot.south east)
+                    node[midway, lblbot] {Protokoll};
+
+                \draw[bracebot, gray!80!black] (sub.south west) -- (sub.south east)
+                    node[midway, lblbot, gray!80!black] {Subdomain\\(frei wählbar)};
+
+                \draw[bracebot, red!75!black] (dom.south west) -- (dom.south east)
+                    node[midway, lblbot, red!75!black] {Second-Level\\(SLD)};
+
+                \draw[bracebot, red!75!black] (tld.south west) -- (tld.south east)
+                    node[midway, lblbot, red!75!black] {TLD};
+
+                \draw[bracebot] (ord.south west) -- (ord.south east)
+                    node[midway, lblbot] {Ordner};
+
+                \draw[bracebot] (dat.south west) -- (dat.south east)
+                    node[midway, lblbot] {Dateiname};
+            \end{tikzpicture}
+            \caption[Aufbau einer URL und Bedeutung der Hauptdomain]{Aufbau einer URL am Beispiel eines Phishing-Links: Nur die registrierte Hauptdomain aus Second-Level-Domain (SLD) und Top-Level-Domain (TLD) \mbox{identifiziert} den tatsächlichen Betreiber (\texttt{ticket-service.com}); vorangestellte Subdomains wie \texttt{www.sbb.ch} kann jeder Domaininhaber frei vergeben.}
+            \label{fig:domain_aufbau}
+        \end{figure}
+
+   \item \textbf{\gls{mfa} nutzen (und ihre Grenzen bei \gls{livephishing} kennen):} \gls{mfa} erschwert Kontoübernahmen massiv, da beim klassischen Phishing ein abgefangenes \gls{passwort} ohne den zweiten Faktor nutzlos ist. Gegen gezieltes \textbf{\gls{livephishing}} (Adversary-in-the-Middle, siehe \cref{fig:aitm_schema}) bietet Standard-\gls{mfa} jedoch keinen zuverlässigen Schutz:
+    \begin{itemize}
+        \item \textbf{Schwächen von SMS-Codes:} SMS-Nachrichten sind unverschlüsselt und können durch \textbf{SIM-Swapping} (ein Angreifer täuscht den Mobilfunkanbieter und lässt die Rufnummer des Opfers auf eine fremde SIM oder eSIM aktivieren) oder einen \textbf{SS7-Angriff} (Missbrauch des Signalisierungsprotokolls der Mobilfunknetze zur Umleitung von SMS) abgefangen werden. Zudem lässt sich beim \textbf{Absender-Spoofing} der angezeigte Absendername einer SMS fälschen.
+        \item \textbf{Abgreifen in Echtzeit (\gls{Time-based One-Time Password} \& Push):} Lockt ein Angreifer das Opfer auf eine gefälschte Zwischenseite (Proxy), tippt das Opfer dort sowohl sein Passwort als auch Einmalcodes (per SMS oder \gls{totp}) ein. Die Zwischenseite leitet beides sofort an den echten Dienst weiter und übernimmt nach der Bestätigung das Sitzungscookie (\gls{sessioncookie}). Auch App-basierte Push-Benachrichtigungen lassen sich umgehen, indem Angreifer durch eigene Login-Versuche Bestätigungsanfragen beim Opfer auslösen.
+        \item \textbf{Phishing-resistente Verfahren (Passkeys / FIDO2):} Einen zuverlässigen Schutz bieten kryptografische Verfahren wie \textbf{FIDO2/WebAuthn-Sicherheitsschlüssel oder Passkeys} (\cite{nist2025}, Abschnitt 3.2.5). Sie arbeiten mit \textbf{Public-Key-Kryptografie}: Auf dem Gerät wird ein Schlüsselpaar erzeugt, wobei der \textbf{private Schlüssel} das Gerät niemals verlässt (gesichert durch Biometrie oder Geräte-PIN) und die Website nur den öffentlichen Schlüssel kennt, um eine kryptografische Signatur zu prüfen. Da Passkeys fest an die \textbf{echte Domain} gebunden sind, gibt es auf einer gefälschten Phishing-Seite nichts zu verraten, der Login wird automatisch blockiert. Passkeys schützen Nutzer damit auch vor eigenen Unachtsamkeiten. \cite{cisaphishingpostcard,cisamfa}
+    \end{itemize}
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[
+            font=\sffamily\small,
+            >=Latex,
+            actor/.style={
+                rectangle, rounded corners=5pt,
+                draw=slate!60!black, fill=gray!10, thick,
+                minimum width=3.5cm, minimum height=1.25cm,
+                align=center
+            },
+            iphonebox/.style={
+                rectangle, rounded corners=5pt,
+                draw=blue!75!black, fill=blue!7, thick,
+                minimum width=3.7cm, minimum height=1.35cm,
+                align=center
+            },
+            alertbox/.style={
+                rectangle, rounded corners=5pt,
+                draw=red!80!black, fill=red!6, thick,
+                minimum width=6.6cm, minimum height=1.45cm,
+                align=center
+            }
+        ]
+            % Farben definieren (falls nicht global gesetzt)
+            \definecolor{slate}{RGB}{100,116,139}
+            \definecolor{steporange}{RGB}{217,119,6}
+            \definecolor{stepblue}{RGB}{37,99,235}
+            \definecolor{stepgreen}{RGB}{22,163,74}
+
+            % Drei Hauptakteure oben
+            \node[actor] (opfer) at (0,0) {\textbf{Gerät des Opfers}\\\footnotesize Gefälschte Website};
+            \node[actor] (angreifer) at (4.8,0) {\textbf{Angreifer}\\\footnotesize Zwischenstation (Proxy)};
+            \node[actor] (dienst) at (9.6,0) {\textbf{Echter Dienst}\\\footnotesize z.\,B. Microsoft / Google};
+
+            % Senkrechte Lebenslinien (gestrichelt)
+            \draw[dashed, gray!60, thick] (0,-0.65) -- (0,-8.6);
+            \draw[dashed, gray!60, thick] (4.8,-0.65) -- (4.8,-7.1);
+            \draw[dashed, gray!60, thick] (9.6,-0.65) -- (9.6,-8.6);
+
+            % Schritt 1: Passwort
+            \draw[->, ultra thick, steporange] (0,-1.35) -- (4.8,-1.35)
+                node[midway, above=2pt, black, font=\footnotesize] {1. Passwort eingeben};
+
+            % Schritt 2: Weiterleitung
+            \draw[->, ultra thick, steporange] (4.8,-2.15) -- (9.6,-2.15)
+                node[midway, above=2pt, black, font=\footnotesize] {2. Weiterleitung};
+
+            % Schritt 3: MFA-Zahl
+            \draw[<-, ultra thick, stepblue] (4.8,-2.95) -- (9.6,-2.95)
+                node[midway, above=2pt, black, font=\footnotesize] {3. MFA-Abfrage / Zahl};
+
+            % Schritt 4: Zahl erscheint
+            \draw[<-, ultra thick, stepblue] (0,-3.75) -- (4.8,-3.75)
+                node[midway, above=2pt, black, font=\footnotesize] {4. Abfrage erscheint};
+
+            % Schritt 5: Smartphone-Bestätigung
+            \node[iphonebox] (phone) at (0,-4.95) {\textbf{5. Smartphone (2. Faktor)}\\\footnotesize Zahl / Push bestätigen};
+
+            % Gestrichelte blaue Linie vom Smartphone zum echten Dienst
+            \draw[->, ultra thick, dashed, stepblue] (phone.south) -- (0,-6.05) -- (9.6,-6.05) -- (9.6,-5.75);
+
+            % Schritt 6: Anmeldung bestätigt (mit Abstand unterhalb der blauen Linie)
+            \draw[<-, ultra thick, stepgreen] (4.8,-6.75) -- (9.6,-6.75)
+                node[midway, above=2pt, black, font=\footnotesize] {6. Anmeldung bestätigt};
+
+            % Kurze rote Verbindungslinie zum Angriffserfolg
+            \draw[ultra thick, red!80!black] (4.8,-6.75) -- (4.8,-7.25);
+
+            % Schritt 7: Möglicher Angriffserfolg
+            \node[alertbox] (erfolg) at (6.7,-8.0) {
+                \textbf{7. Angriff erfolgreich}\\
+                \footnotesize Angreifer übernimmt Sitzung (\textit{\gls{sessioncookie}})
+            };
+        \end{tikzpicture}
+        \caption[Ablauf eines Adversary-in-the-Middle-Angriffs (AiTM)]{Vereinfachtes Schema eines Live-Phishing-Angriffs (Adversary-in-the-Middle): Die gefälschte Zwischenseite leitet Passwort und MFA-Bestätigung in Echtzeit an den echten Dienst weiter und übernimmt anschliessend das \gls{sessioncookie}.}
+        \label{fig:aitm_schema}
+    \end{figure}
     \item \textbf{Keine sensiblen Daten preisgeben:} Seriöse Institutionen fragen niemals per E-Mail, SMS oder Telefon nach \glslink{passwort}{Passwörtern} oder \gls{pin}s. \cite{bacsphishing}
     \item \textbf{Dringlichkeit und Druckmittel hinterfragen:} E-Mails, die mit \mbox{unbegründeten} Drohungen (z.~B. sofortige Kontosperrung) oder kurzen Fristen Panik erzeugen \mbox{wollen}, kritisch prüfen. \cite{cisaphishingpostcard}
-    \item \textbf{Sprache und Anrede analysieren:} Unpersönliche Anreden (z.~B. „Sehr \mbox{geehrter} Kunde“) sowie grammatikalische Fehler, Rechtschreibfehler, fehlende Umlaute oder auffällige Formulierungen bleiben wichtige Warnsignale für Phishing-Mails. Durch den Einsatz moderner KI-Tools sind Angreifer jedoch zunehmend in der Lage, sprachlich einwandfreie Nachrichten zu erstellen. Daher gilt, das Fehlen von Sprachfehlern kein Garantiebeweis für die Echtheit einer Nachricht ist. \cite{cisaphishingpostcard}
+    \item \textbf{Sprache und Anrede analysieren:} Unpersönliche Anreden (z.~B. „Sehr \mbox{geehrter} Kunde“) sowie grammatikalische Fehler, Rechtschreibfehler, fehlende Umlaute oder auffällige Formulierungen bleiben wichtige Warnsignale für Phishing-Mails. Durch den Einsatz moderner KI-Tools sind Angreifer jedoch zunehmend in der Lage, sprachlich einwandfreie Nachrichten zu erstellen. Daher gilt,dass das Fehlen von Sprachfehlern kein Garantiebeweis für die Echtheit einer Nachricht ist. \cite{cisaphishingpostcard}
     \item \textbf{Direktzugriffe bevorzugen:} Webseiten und Portale stets manuell über die \mbox{Eingabe} der bekannten Adresse im Browser aufrufen, anstatt Links aus E-Mails zu folgen. \cite{cisaphishingpostcard}\cite{bacsphishing}
 \end{enumerate}
 

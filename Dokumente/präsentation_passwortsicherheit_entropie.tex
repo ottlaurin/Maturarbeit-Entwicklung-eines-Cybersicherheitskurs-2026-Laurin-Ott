@@ -104,78 +104,47 @@
     Die Shannon-Entropie misst den Grad der \textbf{Zufälligkeit} bei der Passwort-Generierung in der Einheit \textbf{Bit}. 1 Bit entspricht einer binären Ja/Nein-Entscheidung ($1/0$).
   \end{block}
   \pause
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{figure}[htbp]
-      \begin{tikzpicture}[
-          font=\sffamily,
-          >=Latex,
-          scale=0.8,
-          every node/.style={transform shape}
-      ]
-          % Achsen
-          \draw[->, thick] (0,0) -- (6.5,0) node[right, font=\footnotesize] {Zeichensatz $R$};
-          \draw[->, thick] (0,0) -- (0,4) node[above, font=\footnotesize] {Entropie $E$ (Bit)};
+  \begin{figure}[H]
+      \centering
+      \begin{tikzpicture}[font=\sffamily\small, >=Latex, scale=0.75, transform shape]
+          % Links: Exponentiell N = R^L
+          \begin{scope}
+              % Achsen
+              \draw[->, thick] (0,0) -- (4.8,0) node[below, font=\footnotesize] {Länge $L$};
+              \draw[->, thick] (0,0) -- (0,3.8) node[above, font=\footnotesize] {Suchraum $N = R^L$};
 
-      % Logarithmuskurve log2(R)
-      \draw[ultra thick, maincolor, domain=0:6, smooth, samples=100] 
-          plot (\x, {1.2 * ln(\x + 1)});
-      \node[maincolor, font=\footnotesize\bfseries, align=left] at (4.5, 1.2) 
-          {$\log_2(R)$\\(Logarithmus:\\wächst flach)};
+              % Kurve
+              \draw[ultra thick, maincolor, domain=0:4.2, smooth, samples=80] 
+                  plot (\x, {0.14 * exp(0.75 * \x)});
 
-      % Exponentialkurve 2^R (Gegenstück)
-      \draw[ultra thick, accentcolor, domain=0:2.5, smooth, samples=100] 
-          plot (\x, {0.6 * exp(\x * ln(2))});
-      \node[accentcolor, font=\footnotesize\bfseries, align=left] at (4, 3.3) 
-          {$2^R$\\(Exponentialfunktion:\\wächst steil)};
+              % Text sauber links oben ohne Berührung der Achse oder Kurve
+              \node[maincolor, align=left, anchor=north west, font=\footnotesize] at (0.25, 3.7) {
+                  \textbf{Exponentielles Wachstum}\\
+                  explodiert mit jedem\\
+                  zusätzlichen Zeichen
+              };
+          \end{scope}
 
-          % Hilfslinien & Punkte
-          \draw[dashed, gray] (1, 0.83) -- (1,0) node[below, font=\tiny] {$R=26$ (Kleinbuchstaben)};
-          \draw[dashed, gray] (1, 0.83) -- (0,0.83);
-          \fill[maincolor] (1, 0.83) circle (2pt);
+          % Rechts: Linear E = L * log2(R)
+          \begin{scope}[xshift=7.4cm]
+              % Achsen
+              \draw[->, thick] (0,0) -- (4.8,0) node[below, font=\footnotesize] {Länge $L$};
+              \draw[->, thick] (0,0) -- (0,3.8) node[above, font=\footnotesize] {Entropie $E = L \cdot \log_2(R)$};
 
-          \draw[dashed, gray] (5.5, 2.24) -- (5.5,0) node[below, font=\tiny] {$R=94$ (Alle Zeichen)};
-          \draw[dashed, gray] (5.5, 2.24) -- (0,2.24);
-          \fill[maincolor] (5.5, 2.24) circle (2pt);
+              % Gerade
+              \draw[ultra thick, accentcolor] (0,0) -- (4.3, 3.2);
+
+              % Text sauber links oben ohne Berührung der Achse oder Geraden
+              \node[accentcolor, align=left, anchor=north west, font=\footnotesize] at (0.25, 3.7) {
+                  \textbf{Lineares Wachstum}\\
+                  $\log_2$ macht die Kurve\\
+                  zu einer Geraden
+              };
+          \end{scope}
       \end{tikzpicture}
-      \caption{Bei fixer Länge $L$: Ein grösserer Zeichensatz $R$ bringt immer weniger Gewinn.}
-      \end{figure}
-  \end{column}
-
-  \pause
-  \begin{column}{0.48\textwidth}
-    \begin{figure}[htbp]
-    \begin{tikzpicture}[
-        font=\sffamily,
-        >=Latex,
-        scale=0.8,
-        every node/.style={transform shape}
-  ]
-      % Achsen
-      \draw[->, thick] (0,0) -- (6.5,0) node[right, font=\footnotesize] {Länge $L$};
-      \draw[->, thick] (0,0) -- (0,4) node[above, font=\footnotesize] {Entropie $E$ (Bit)};
-
-Code-Snippet
-      % Gerade (linear) 
-      \draw[ultra thick, accentcolor] (0,0) -- (6, 3.6);
-
-      % Hilfslinien & Punkte 
-      \draw[dashed, gray] (1.8, 1.08) -- (1.8,0) node[below, font=\tiny] {$L=8$};
-      \draw[dashed, gray] (1.8, 1.08) -- (0,1.08);
-      \fill[accentcolor] (1.8, 1.08) circle (2pt);
-
-      \draw[dashed, gray] (4.5, 2.7) -- (4.5,0) node[below, font=\tiny] {$L=20$};
-      \draw[dashed, gray] (4.5, 2.7) -- (0,2.7);
-      \fill[accentcolor] (4.5, 2.7) circle (2pt);
-
-      % Hinweis
-      \node[maincolor, font=\footnotesize\bfseries, align=left] at (2.2, 3.3) 
-          {Steiler, direkter Anstieg!\\Lineares Wachstum};
-    \end{tikzpicture}
-    \caption{Bei fixem Zeichensatz $R$: Mehr Länge $L$ erhöht die Sicherheit direkt und stark.}
-    \end{figure}
-  \end{column}
-  \end{columns}
+      \caption[Exponentielles Wachstum des Suchraums vs. lineares Wachstum der Entropie]{Gegenüberstellung in Abhängigkeit der Passwortlänge $L$: Der Suchraum $N = R^L$ wächst exponentiell (links), während die Entropie $E = \log_2(R^L) = L \cdot \log_2(R)$ linear wächst (rechts).}
+      \label{fig:exp_vs_lin}
+  \end{figure}
 \end{frame}
 
 % -----------------------------------------------------------------------------

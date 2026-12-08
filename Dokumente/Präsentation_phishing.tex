@@ -11,7 +11,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{positioning, arrows.meta}
+\usetikzlibrary{arrows.meta, positioning, decorations.pathreplacing}
 
 % Color definitions
 \definecolor{maincolor}{RGB}{30, 58, 138}    % Deep Navy Blue
@@ -144,6 +144,50 @@
 \end{frame}
 
 % -----------------------------------------------------------------------------
+% Domain Aufbau
+% -----------------------------------------------------------------------------
+\begin{frame}{Aufbau einer URL / Domain}
+  \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\small,
+        urlpart/.style={font=\normalsize\ttfamily, inner sep=1pt, outer sep=0pt, anchor=base west},
+        bracebot/.style={decorate, decoration={brace, mirror, amplitude=5pt}, thick},
+        bracetop/.style={decorate, decoration={brace, amplitude=5pt}, thick},
+        lblbot/.style={below=6pt, align=center},
+        lbltop/.style={above=6pt, align=center}
+      ]
+      % URL-Bausteine mit längerer Second-Level-Domain
+      \node[urlpart] (prot) at (0,0) {https://};
+      \node[urlpart, right=2pt of prot, gray!80!black] (sub) {www.sbb.ch.};
+      \node[urlpart, right=2pt of sub, red!75!black] (dom) {\textbf{ticket-service.}};
+      \node[urlpart, right=1pt of dom, red!75!black] (tld) {\textbf{com}};
+      \node[urlpart, right=2pt of tld] (ord) {/login/};
+      \node[urlpart, right=2pt of ord] (dat) {index.html};
+
+      % Oben: Klammer sauber über die gesamte Hauptdomain gehoben
+      \draw[bracetop, red!75!black] ([yshift=3pt]dom.north west) -- ([yshift=3pt]tld.north east)
+        node[midway, lbltop, red!75!black] {\textbf{Registrierte Hauptdomain}};
+
+      % Unten: Einheitliche Klammern mit viel Platz
+      \draw[bracebot] (prot.south west) -- (prot.south east)
+        node[midway, lblbot] {Protokoll};
+      \draw[bracebot, gray!80!black] (sub.south west) -- (sub.south east)
+        node[midway, lblbot, gray!80!black] {Subdomain\\(frei wählbar)};
+      \draw[bracebot, red!75!black] (dom.south west) -- (dom.south east)
+        node[midway, lblbot, red!75!black] {Second-Level\\(SLD)};
+      \draw[bracebot, red!75!black] (tld.south west) -- (tld.south east)
+        node[midway, lblbot, red!75!black] {TLD};
+      \draw[bracebot] (ord.south west) -- (ord.south east)
+         node[midway, lblbot] {Ordner};
+      \draw[bracebot] (dat.south west) -- (dat.south east)
+        node[midway, lblbot] {Dateiname};
+    \end{tikzpicture}
+    \label{fig:domain_aufbau}
+  \end{figure}
+\end{frame}
+
+% -----------------------------------------------------------------------------
 % PSYCHOLOGISCHE FAKTOREN
 % -----------------------------------------------------------------------------
 \begin{frame}{Psychologische Faktoren und Wirkungsweise}
@@ -179,7 +223,7 @@
 \end{frame}
 
 % -----------------------------------------------------------------------------
-% EINZELARBEIT & SICHERUNG
+% EINZELARBEIT
 % -----------------------------------------------------------------------------
 \begin{frame}{Arbeitsphase 1}
   \pause
@@ -274,6 +318,88 @@
   \textit{Fazit: Auch bei aktiver MFA gilt: Immer zuerst die URL prüfen und wenn möglich Passkeys/FIDO2 nutzen!}
 \end{frame}
 
+\begin{frame}{Adversary-in-the-Middle}
+      \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[
+            font=\sffamily\small,
+            >=Latex,
+            scale=0.6, 
+            transform shape,
+            actor/.style={
+                rectangle, rounded corners=5pt,
+                draw=slate!60!black, fill=gray!10, thick,
+                minimum width=3.5cm, minimum height=1.25cm,
+                align=center
+            },
+            iphonebox/.style={
+                rectangle, rounded corners=5pt,
+                draw=blue!75!black, fill=blue!7, thick,
+                minimum width=3.7cm, minimum height=1.35cm,
+                align=center
+            },
+            alertbox/.style={
+                rectangle, rounded corners=5pt,
+                draw=red!80!black, fill=red!6, thick,
+                minimum width=6.6cm, minimum height=1.45cm,
+                align=center
+            }
+        ]
+            % Farben definieren (falls nicht global gesetzt)
+            \definecolor{slate}{RGB}{100,116,139}
+            \definecolor{steporange}{RGB}{217,119,6}
+            \definecolor{stepblue}{RGB}{37,99,235}
+            \definecolor{stepgreen}{RGB}{22,163,74}
+
+            % Drei Hauptakteure oben
+            \node[actor] (opfer) at (0,0) {\textbf{Gerät des Opfers}\\\footnotesize Gefälschte Website};
+            \node[actor] (angreifer) at (4.8,0) {\textbf{Angreifer}\\\footnotesize Zwischenstation (Proxy)};
+            \node[actor] (dienst) at (9.6,0) {\textbf{Echter Dienst}\\\footnotesize z.\,B. Microsoft / Google};
+
+            % Senkrechte Lebenslinien (gestrichelt)
+            \draw[dashed, gray!60, thick] (0,-0.65) -- (0,-8.6);
+            \draw[dashed, gray!60, thick] (4.8,-0.65) -- (4.8,-7.1);
+            \draw[dashed, gray!60, thick] (9.6,-0.65) -- (9.6,-8.6);
+
+            % Schritt 1: Passwort
+            \draw[->, ultra thick, steporange] (0,-1.35) -- (4.8,-1.35)
+                node[midway, above=2pt, black, font=\footnotesize] {1. Passwort eingeben};
+
+            % Schritt 2: Weiterleitung
+            \draw[->, ultra thick, steporange] (4.8,-2.15) -- (9.6,-2.15)
+                node[midway, above=2pt, black, font=\footnotesize] {2. Weiterleitung};
+
+            % Schritt 3: MFA-Zahl
+            \draw[<-, ultra thick, stepblue] (4.8,-2.95) -- (9.6,-2.95)
+                node[midway, above=2pt, black, font=\footnotesize] {3. MFA-Abfrage / Zahl};
+
+            % Schritt 4: Zahl erscheint
+            \draw[<-, ultra thick, stepblue] (0,-3.75) -- (4.8,-3.75)
+                node[midway, above=2pt, black, font=\footnotesize] {4. Abfrage erscheint};
+
+            % Schritt 5: Smartphone-Bestätigung
+            \node[iphonebox] (phone) at (0,-4.95) {\textbf{5. Smartphone (2. Faktor)}\\\footnotesize Zahl / Push bestätigen};
+
+            % Gestrichelte blaue Linie vom Smartphone zum echten Dienst
+            \draw[->, ultra thick, dashed, stepblue] (phone.south) -- (0,-6.05) -- (9.6,-6.05) -- (9.6,-5.75);
+
+            % Schritt 6: Anmeldung bestätigt (mit Abstand unterhalb der blauen Linie)
+            \draw[<-, ultra thick, stepgreen] (4.8,-6.75) -- (9.6,-6.75)
+                node[midway, above=2pt, black, font=\footnotesize] {6. Anmeldung bestätigt};
+
+            % Kurze rote Verbindungslinie zum Angriffserfolg
+            \draw[ultra thick, red!80!black] (4.8,-6.75) -- (4.8,-7.25);
+
+            % Schritt 7: Möglicher Angriffserfolg
+            \node[alertbox] (erfolg) at (6.7,-8.0) {
+                \textbf{7. Angriff erfolgreich}\\
+                \footnotesize Angreifer übernimmt Sitzung (\textit{sessioncookie})
+            };
+        \end{tikzpicture}
+        \caption[Ablauf eines Adversary-in-the-Middle-Angriffs (AiTM)]{Vereinfachtes Schema eines Live-Phishing-Angriffs (Adversary-in-the-Middle): Die gefälschte Zwischenseite leitet Passwort und MFA-Bestätigung in Echtzeit an den echten Dienst weiter und übernimmt anschliessend das sessioncookie.}
+        \label{fig:aitm_schema}
+    \end{figure}
+\end{frame}
 % -----------------------------------------------------------------------------
 % PARTNERARBEIT & BESPRECHUNG
 % -----------------------------------------------------------------------------
@@ -326,10 +452,9 @@
       \begin{block}{Lektion 1: Grundlagen \& Psychologie (45 Min.)}
         \small
         \begin{itemize}
-          \item \textbf{00--15 min:} Einstieg
-          \item \textbf{15--30 min:} Zu zweit Aufgaben 7--8
-          \item \textbf{30--35 min:} Sicherung \& Abgleich im Plenum
-          \item \textbf{35--45 min:} Entwicklung eines eigenen Phishing-Beispiels
+          \item \textbf{00--20 min:} Einstieg
+          \item \textbf{20--35 min:} Zu zweit Aufgaben 7--8
+          \item \textbf{35--40 min:} Abgleich im Plenum
         \end{itemize}
       \end{block}
     \end{column}
@@ -338,9 +463,8 @@
         \small
         \begin{itemize}
           \item \textbf{00--05 min:} Best Practices
-          \item \textbf{05--15 min:} Phishing-Beispiel aus Lektion 1 vorstellen 
-          \item \textbf{15--20 min:} Live-Phishing \& MFA
-          \item \textbf{20--30 min:} Partnerarbeit Aufgaben 9--12
+          \item \textbf{05--15 min:} Live-Phishing \& MFA
+          \item \textbf{15--30 min:} Partnerarbeit Aufgaben 9--12
           \item \textbf{30--40 min:} Besprechung im Plenum 
           \item \textbf{40--45 min:} Feedback
           \item \textbf{Zusatz:} Have I been pwned?
