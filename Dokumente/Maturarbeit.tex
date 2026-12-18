@@ -131,7 +131,7 @@
 \pagestyle{empty} % Keine Seitenzahlen auf dem Titelblatt
 
 \begin{document}
-
+\pagenumbering{gobble}
 \begin{center}
     % School Name
     {\Large \textbf{Kantonsschule Im Lee Winterthur}}\\[0.4cm]
@@ -171,9 +171,9 @@
 \subsection{Motivation und Relevanz}
 Fast unser ganzer Alltag spielt sich heute online ab, vom Chatten über Online-Shopping bis hin zu Schulplattformen. Während Firewalls, Virenscanner und Verschlüsselungen immer besser werden, nutzen Angreifer eine deutlich einfachere Schwachstelle aus, den Menschen selbst. Denn das beste Sicherheitssystem nützt wenig, wenn jemand auf einen gefälschten Link klickt oder sein Passwort auf einer kopierten Seite eingibt.
 
-Dass \gls{phishing} kein theoretisches Problem aus den Nachrichten ist, zeigen die offiziellen Zahlen des Schweizer Bundesamts für Cybersicherheit \cite{bacs2026statistik}. Allein in der Woche 41 des Jahres 2026 wurden in der Schweiz 1'271 Cybervorfälle gemeldet\cite{bacs2026statistik}. Mit 503 Meldungen steht \gls{phishing} weit an der Spitze aller Kategorien weit vor allgemeinem Betrug oder Spam\cite{bacs2026statistik}. Schaut man sich den Verlauf an, sieht man einen deutlichen Anstieg. Anfang 2026 lagen die Zahlen noch bei rund 140 Meldungen pro Woche, im Herbst waren es plötzlich über 500\cite{bacs2026statistik}. 
+Die offiziellen Zahlen des Schweizer Bundesamts für Cybersicherheit zeigen, wie verbreitet \gls{phishing} ist \cite{bacs2026statistik}. Allein in der Woche 41 des Jahres 2026 wurden in der Schweiz 1'271 Cybervorfälle gemeldet \cite{bacs2026statistik}. Mit 503 Meldungen steht \gls{phishing} weit an der Spitze, weit vor allgemeinem Betrug oder Spam \cite{bacs2026statistik}. Schaut man sich den Verlauf an, sieht man einen deutlichen Anstieg. Anfang 2026 lagen die Zahlen noch bei rund 140 Meldungen pro Woche, im Herbst waren es plötzlich über 500 \cite{bacs2026statistik}. 
 
-Besonders gefährlich wird diese Entwicklung durch moderne \gls{ki}. Früher liessen sich gefälschte E-Mails meistens sofort an schlechtem Deutsch, seltsamen Sätzen oder Rechtschreibfehlern erkennen. Heute erstellen Sprachmodelle auf Knopfdruck fehlerfreie und überzeugende Nachrichten. Ausserdem lassen sich Angriffe damit leicht auf andere Kanäle ausweiten, neben E-Mails auch auf Telefonanrufe (\gls{vishing}, 94 Fälle in Woche 41 \cite{bacs2026statistik}) oder Messenger wie WhatsApp und SMS (\gls{smishing}).
+Besonders gefährlich wird diese Entwicklung durch moderne \gls{ki}. Früher liessen sich gefälschte E-Mails meistens sofort an schlechtem Deutsch, seltsamen Sätzen oder Rechtschreibfehlern erkennen. Heute erstellen Sprachmodelle in Sekunden fehlerfreie und überzeugende Nachrichten. Ausserdem lassen sich Angriffe damit leicht auf andere Kanäle ausweiten, neben E-Mails auch auf Telefonanrufe (\gls{vishing}, 94 Fälle in Woche 41 \cite{bacs2026statistik}) oder Messenger wie WhatsApp und SMS (\gls{smishing}).
 
 
 Wie nah das Thema geht, habe ich selbst erlebt. Als wir Ferien gebucht hatten, \mbox{wurde} ein Partnerunternehmen unseres Reiseanbieters gehackt. Kurz darauf bekam mein \mbox{Vater} eine erschreckend gut gemachte WhatsApp-Nachricht, die zu einer dringenden Bestätigung aufforderte. Das Gemeine daran war, alle Daten hatten absolut gestimmt. Von unseren Namen über das Reiseziel bis hin zu den exakten Reisedaten war alles \mbox{korrekt.} Nur wer ganz genau hinschaute, erkannte die Phishing-Falle, nämlich daran, dass die Domain nicht übereinstimmte mit der des Reiseanbieters und ausserdem dass die WhatsApp-Nachricht von einem Business-Account mit brasilianischer Ländervorwahl stammte, obwohl unsere Reise gar nicht nach Brasilien ging. Wenn echte, geleakte Daten mit \mbox{\gls{ki}-generierten} Texten kombiniert werden, reichen einfache Bauchgefühle als Schutz oft nicht mehr aus.
@@ -212,7 +212,7 @@ Die Arbeit ist in folgende Kapitel gegliedert:
 \subsection{Passwort-Entropie und aktuelle Empfehlungen}
 Wie schwer ein \gls{passwort} durch systematisches Ausprobieren (\gls{bruteforce}) zu knacken ist, lässt sich mit der Shannon-\gls{entropie} $E$ berechnen \cite{nist2025}. Werden $L$ Zeichen völlig zufällig aus einem Zeichensatz der Grösse $R$ gewählt, gibt es insgesamt $N = R^L$ mögliche Kombinationen (den sogenannten \gls{suchraum}). Weil diese Zahl sehr schnell extrem gross wird, rechnet man sie mit dem Zweierlogarithmus in die Einheit \gls{bit} um. Man nimmt den Zweierlogarithmus, weil Computer mit 0 und 1 rechnen: Ein \gls{bit} steht für genau eine Ja/Nein-Entscheidung (wie bei einem Münzwurf). Bei $E$ \gls{bit} \gls{entropie} muss ein Angreifer im Schnitt also so lange raten, wie man für eine richtige Folge von $E$ Münzwürfen bräuchte ($2^E = N$). Wenn man die Logarithmengesetze auf $N = R^L$ anwendet, entsteht daraus die bekannte Formel:
     $$E = \log_2(N) = \log_2(R^L) = L \cdot \log_2(R)$$
-Weil $E$ linear mit der Länge $L$ wächst, aber nur logarithmisch mit der Grösse des \mbox{Zeichensatzes} $R$, bringt ein längeres \gls{passwort} deutlich mehr Sicherheit als das Einfügen einzelner Sonderzeichen in ein kurzes \gls{passwort}.\cite{nist2025}
+Weil $E$ linear mit der Länge $L$ wächst, aber nur logarithmisch mit der Grösse des \mbox{Zeichensatzes} $R$, bringt ein längeres \gls{passwort} deutlich mehr Sicherheit als das Einfügen einzelner Sonderzeichen in ein kurzes \gls{passwort}. \cite{nist2025}
  Aktuelle Richtlinien wie jene des \gls{nist} (SP 800-63B) empfehlen deshalb lange \gls{passphrase}n aus mehreren zufälligen \mbox{Wörtern} \mbox{sowie} \gls{passwortmanager} \cite{nist2025}. Von erzwungenen, regelmässigen Passwortwechseln raten sie \mbox{hingegen} ab, weil sich viele dann nur noch schwache oder leicht abgewandelte \mbox{Passwörter} merken können \cite{nist2025}. Zudem zeigt das sogenannte \gls{credentialstuffing}, dass selbst ein \mbox{starkes} \gls{passwort} nicht hilft, wenn es nach einem \gls{datenleck} bei mehreren Diensten gleichzeitig \mbox{genutzt} wird.
 
 \subsection{Phishing, Live-Phishing und Passkeys}
@@ -229,7 +229,7 @@ Aus dem Alltag wissen zwar die meisten, dass ein \gls{passwort} lang sein oder \
 
 Damit niemand abgehängt wird und der Unterricht spannend bleibt, folgt der Kurs vier einfachen Grundsätzen:
 \begin{itemize}
-    \item \textbf{Alltagsbezug und kognitive Dissonanz:} Der Unterricht knüpft direkt an die Lebenswelt der Schülerinnen und Schüler an, zum Beispiel mit bekannten Apps oder gefälschten WhatsApp-Nachrichten. Um die Klasse gleich zu Beginn zu aktivieren, startet der Kurs mit einer kognitiven Dissonanz \cite{dorsch_dissonanz}: Beim Einstiegs-Voting denken die meisten, ein kurzes \gls{passwort} mit Sonderzeichen (\texttt{Sh5?L@}) sei sicherer als eine lange \gls{passphrase} -- bis die \gls{bruteforce}-Demo zeigt, dass das Gegenteil stimmt. Dieser offensichtliche Widerspruch erzeugt eine Spannung, die die Schülerinnen und Schüler dazu anregt, ihre bisherige Einstellung zu überdenken und die neue Regel (\emph{Länge schlägt Sonderzeichen}) anzunehmen. Ähnlich geht es vielen beim Google Phishing Quiz, wenn sie merken, wie leicht man trotz Vorsicht hereinfällt.
+    \item \textbf{Alltagsbezug und kognitive Dissonanz:} Der Unterricht knüpft direkt an die Lebenswelt der Schülerinnen und Schüler an, zum Beispiel mit bekannten Apps oder gefälschten WhatsApp-Nachrichten. Um die Klasse gleich zu Beginn zu aktivieren, startet der Kurs mit einer kognitiven Dissonanz \cite{dorsch_dissonanz}: Beim Einstiegs-Voting denken die meisten, ein kurzes \gls{passwort} mit Sonderzeichen (\texttt{Sh5?L@}) sei sicherer als eine lange \gls{passphrase} -- bis die \gls{bruteforce}-Demo zeigt, dass das Gegenteil stimmt. Durch diesen Widerspruch merken die Schülerinnen und Schüler schnell, dass ihre bisherige Annahme nicht stimmt, und verstehen die Regel \texttt{Länge schlägt Sonderzeichen} sofort besser. Ähnlich geht es vielen beim Google Phishing Quiz, wenn sie merken, wie leicht man trotz Vorsicht hereinfällt.
     \item \textbf{Zuerst ein anschauliches Beispiel, dann die Formel:} Neue Themen \mbox{starten} nicht mit der abstrakten Theorie, sondern mit einem kleinen Beispiel. Beim \mbox{\gls{suchraum}} wird zuerst mit nur drei Buchstaben ($3^5 = 243$ Möglichkeiten) gerechnet, bevor danach die allgemeine Formel $E = L \cdot \log_2(R)$ erklärt wird.
     \item \textbf{Selber ausprobieren statt nur zuhören:} Mit dem interaktiven \gls{entropie}-Rechner konnten verschiedene Werte für die Passwortlänge ($L$) und den Zeichensatz ($R$) getestet und deren Auswirkung auf die Knackzeit direkt abgelesen werden. Durch den \gls{phishing}-Simulator von Google konnten die Teilnehmenden selbst erleben, wie schnell man Opfer eines \gls{phishing}-Angriffs werden kann, wenn man nicht genau hinschaut.
     \item \textbf{Vom Leichten zum Schwierigen und formatives Assessment:} Jede Lektion beginnt mit einem Einstieg aus dem Alltag, erklärt danach die Grundlagen im Skript und schliesst mit Übungs-Aufgaben ab, die schrittweise anspruchsvoller werden, bis hin zur Prüfung der \mbox{eigenen} Online-Konten. Am Ende folgt jeweils eine anonyme Umfrage als formatives Assessment, um zu sehen, was die Klasse verstanden hat und wo ich beim zweiten Durchgang noch nachbessern muss.
@@ -355,7 +355,7 @@ Ein auffälliger Unterschied zwischen den beiden Halbklassen zeigte sich beim Um
 \label{sec:diskussion}
 
 \subsection{Interpretation der Evaluationsergebnisse}
-Die Ergebnisse der Befragungen ($N = 19$) legen nahe, dass der entwickelte Kurs \mbox{sowohl} inhaltlich als auch didaktisch als erfolgreich wahrgenommen wurde. Besonders \mbox{deutlich} wird der Mehrwert der interaktiven und praxisorientierten Elemente. Während \mbox{abstrakte} Konzepte wie der Zweierlogarithmus ($\log_2$) in der Formel $E = L \cdot \log_2(R)$ zunächst für einen Teil der Klasse ungewohnt waren, gaben letztlich 94,7\,\% ($18/19$) an, die \mbox{Berechnung} verstanden zu haben (26,3\,\% direkt, 68,4\,\% nach der Erklärung im \mbox{Unterricht}). Dies deutet darauf hin, dass sich mathematische Grundlagen der Informationssicherheit auch ohne \mbox{vertiefte} \mbox{Vorkenntnisse} vermitteln lassen, sofern sie schrittweise anhand konkreter Beispiele \mbox{hergeleitet} werden.
+Die Umfrageergebnisse ($N = 19$) zeigen, dass der Kurs sowohl beim Inhalt als auch beim Aufbau gut ankam. Besonders \mbox{deutlich} wird der Mehrwert der interaktiven und praxisorientierten Elemente. Während \mbox{abstrakte} Konzepte wie der Zweierlogarithmus ($\log_2$) in der Formel $E = L \cdot \log_2(R)$ zunächst für einen Teil der Klasse ungewohnt waren, gaben letztlich 94,7\,\% ($18/19$) an, die \mbox{Berechnung} verstanden zu haben (26,3\,\% direkt, 68,4\,\% nach der Erklärung im \mbox{Unterricht}). Dies deutet darauf hin, dass sich mathematische Grundlagen der Informationssicherheit auch ohne \mbox{vertiefte} \mbox{Vorkenntnisse} vermitteln lassen, sofern sie schrittweise anhand konkreter Beispiele \mbox{hergeleitet} werden.
 
 \newpage
 
@@ -370,6 +370,7 @@ Bei der Einordnung der Resultate müssen drei methodische Einschränkungen berü
     \item \textbf{Schwierigkeit der Lerneffekt-Messung:} Den tatsächlichen Lerneffekt im Unterricht sinnvoll und objektiv zu evaluieren, ist generell sehr schwierig. Für einen aussagekräftigen Vorher-Nachher-Test hätte es eine deutlich grössere Anzahl Teilnehmende sowie eine Vergleichsgruppe gebraucht. Da dies im normalen Schulalltag nicht realistisch war, stützt sich die Arbeit bewusst auf die qualitative Einschätzung und das Feedback der Schülerinnen und Schüler.
     \item \textbf{Kurzfristige Selbsteinschätzung:} Die Befragungen fanden jeweils unmittelbar im Anschluss an die Unterrichtseinheiten statt. Ob die angekündigten Verhaltens-Änderungen (wie das Einrichten von \glslink{passkey}{Passkeys} oder die konsequente Nutzung \mbox{eines} \glslink{passwortmanager}{Passwort-Managers}) auch langfristig im Alltag beibehalten wurden, konnte im \mbox{zeitlichen} Rahmen dieser Arbeit nicht überprüft werden.
 \end{itemize}
+\newpage
 
 % ==============================================================================
 % KAPITEL 6: AUSBLICK
@@ -394,7 +395,7 @@ Im Rahmen dieser Maturitätsarbeit wurde ein praxisnaher Cybersicherheitskurs zu
 
 Die Arbeit zeigt, dass sich komplexe Themen der IT-Sicherheit, von der \mbox{mathematischen} Passwort-Entropie über Credential Stuffing bis hin zu modernen Adversary-in-the-Middle-Attacks und Passkeys, verständlich und motivierend in den Gymnasialunterricht \mbox{integrieren} lassen. Entscheidend für den Lernerfolg erwies sich die Kombination aus \mbox{einem} klar strukturierten Unterrichtsskript, anschaulichen Visualisierungen, interaktiven Web-Tools sowie realitätsnahen Alltagsbeispielen. Die Evaluation legt nahe, dass der Kurs \mbox{sowohl} das fachliche Verständnis als auch das Sicherheitsbewusstsein der Teilnehmenden deutlich stärken konnte.
 
-Gleichzeitig verdeutlichte der Perspektivenwechsel vom Schüler zur Lehrperson, wie \mbox{wichtig} eine sorgfältige Auswahl der Unterrichtsinhalte, realistisches Zeitmanagement und das Eingehen auf spontane Rückfragen im Klassenzimmer sind. Angesichts der stetig wachsenden Bedrohungslage durch KI-gestützte Angriffe leisten solche praxisorientierten Unterrichtseinheiten einen wichtigen Beitrag, um Jugendliche zu einem kritischen und sicheren Umgang mit digitalen Diensten zu befähigen.
+Gleichzeitig verdeutlichte der Perspektivenwechsel vom Schüler zur Lehrperson, wie \mbox{wichtig} eine sorgfältige Auswahl der Unterrichtsinhalte, realistisches Zeitmanagement und das Eingehen auf spontane Rückfragen im Klassenzimmer sind. Gerade weil Betrugsversuche mit KI immer besser werden, helfen solche praxisnahen Lektionen den Jugendlichen sehr, im Alltag aufmerksamer und sicherer unterwegs zu sein.
 
 % ==============================================================================
 % VERZEICHNISSE & ANHÄNGE
@@ -408,20 +409,18 @@ Gleichzeitig verdeutlichte der Perspektivenwechsel vom Schüler zur Lehrperson, 
 
 \subsection{Fragebögen der Unterrichtsevaluation}
 \label{app:frageboegen}
-\subsection{Fragebögen der Unterrichtsevaluation}
-\label{app:frageboegen}
-Die anonymisierten Umfragedaten und Excel-Auswertungen beider Halbklassen sowie der Gesamtklasse sind vollständig im zugehörigen GitHub-Repository abgelegt (\url{https://github.com/ottlaurin/Maturarbeit-Entwicklung-eines-Cybersicherheitskurs-2026-Laurin-Ott/tree/main/Daten}). Dateien mit der Ergänzung \texttt{(1)} im Dateinamen enthalten die Auswertung der gesamten Klasse ($N = 19$), Dateien ohne diesen Zusatz jene der ersten Halbklasse ($n_1 = 8$):
+Die anonymisierten Umfragedaten und Fragebögen beider Halbklassen sowie der Gesamtklasse sind vollständig im zugehörigen GitHub-Repository abgelegt (\url{https://github.com/ottlaurin/Maturarbeit-Entwicklung-eines-Cybersicherheitskurs-2026-Laurin-Ott/tree/main/Daten}). Dateien mit der Ergänzung \texttt{(1)} im Dateinamen enthalten die Auswertung der gesamten Klasse ($N = 19$), Dateien ohne diesen Zusatz jene der ersten Halbklasse ($n_1 = 8$). Die Auswertungen stehen dort sowohl zur direkten Ansicht als PDF als auch zum Download im Excel-Format (\texttt{.xlsx}) bereit:
 
 \begin{itemize}
-    \item \textbf{Passwortsicherheit (Gesamtklasse, $N=19$):} \href{https://github.com/ottlaurin/Maturarbeit-Entwicklung-eines-Cybersicherheitskurs-2026-Laurin-Ott/blob/main/Daten/Sch%C3%BCler-Feedback_%20Unterrichtseinheit%20%26%20Skript%20Passwortsicherheit%20(1).xlsx}{Excel-Datei auf GitHub}
-    \item \textbf{Passwortsicherheit (1.~Halbklasse, $n_1=8$):} \href{https://github.com/ottlaurin/Maturarbeit-Entwicklung-eines-Cybersicherheitskurs-2026-Laurin-Ott/blob/main/Daten/Sch%C3%BCler-Feedback_%20Unterrichtseinheit%20%26%20Skript%20Passwortsicherheit.xlsx}{Excel-Datei auf GitHub}
-    \item \textbf{Phishing (Gesamtklasse, $N=19$):} \href{https://github.com/ottlaurin/Maturarbeit-Entwicklung-eines-Cybersicherheitskurs-2026-Laurin-Ott/blob/main/Daten/Sch%C3%BCler-Feedback_%20Unterrichtseinheit%20%26%20Skript%20Phishing%20(1).xlsx}{Excel-Datei auf GitHub}
-    \item \textbf{Phishing (1.~Halbklasse, $n_1=8$):} \href{https://github.com/ottlaurin/Maturarbeit-Entwicklung-eines-Cybersicherheitskurs-2026-Laurin-Ott/blob/main/Daten/Sch%C3%BCler-Feedback_%20Unterrichtseinheit%20%26%20Skript%20Phishing.xlsx}{Excel-Datei auf GitHub}
+    \item \textbf{Passwortsicherheit (Gesamtklasse, $N=19$):} \href{https://github.com/ottlaurin/Maturarbeit-Entwicklung-eines-Cybersicherheitskurs-2026-Laurin-Ott/blob/main/Daten/Sch%C3%BCler-Feedback%20Unterrichtseinheit%20und%20Skript%20Passwortsicherheit%20(1).pdf}{PDF auf GitHub}
+    \item \textbf{Passwortsicherheit (1.~Halbklasse, $n_1=8$):} \href{https://github.com/ottlaurin/Maturarbeit-Entwicklung-eines-Cybersicherheitskurs-2026-Laurin-Ott/blob/main/Daten/Sch%C3%BCler-Feedback%20Unterrichtseinheit%20und%20Skript%20Passwortsicherheit.pdf}{PDF auf GitHub}
+    \item \textbf{Phishing (Gesamtklasse, $N=19$):} \href{https://github.com/ottlaurin/Maturarbeit-Entwicklung-eines-Cybersicherheitskurs-2026-Laurin-Ott/blob/main/Daten/Sch%C3%BCler-Feedback%20Unterrichtseinheit%20und%20Skript%20Phishing%20(1).pdf}{PDF auf GitHub}
+    \item \textbf{Phishing (1.~Halbklasse, $n_1=8$):} \href{https://github.com/ottlaurin/Maturarbeit-Entwicklung-eines-Cybersicherheitskurs-2026-Laurin-Ott/blob/main/Daten/Sch%C3%BCler-Feedback%20Unterrichtseinheit%20und%20Skript%20Phishing.pdf}{PDF auf GitHub}
 \end{itemize}
 
 \subsection{Unterrichtspräsentationen und eingesetzte Tools}
 \label{app:tools}
-\subsection{Unterrichtspräsentationen}
+\subsubsection{Unterrichtspräsentationen}
 Die im Unterricht verwendeten Präsentationen sind aus Gründen der Übersichtlichkeit online auf GitHub abrufbar:
 \begin{itemize}
     \item \textbf{Präsentation Passwortsicherheit \& Entropie:} \url{https://github.com/ottlaurin/Maturarbeit-Entwicklung-eines-Cybersicherheitskurs-2026-Laurin-Ott/blob/main/Dokumente/pr%C3%A4sentation_passwortsicherheit_entropie.pdf}
@@ -443,6 +442,7 @@ Für die interaktive Gestaltung der Unterrichtseinheiten sowie für die praktisc
 \newpage
 \subsection{Unterrichtsskript und Übungsaufgaben}
 \label{sec:skript}
+
 \begingroup
 \addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
 \let\origsubsection\subsection
@@ -450,6 +450,9 @@ Für die interaktive Gestaltung der Unterrichtseinheiten sowie für die praktisc
 \let\section\origsubsubsection
 \let\subsection\subsubsubsection
 \let\subsubsection\paragraph
+
+\titleformat{\paragraph}[block]{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{2ex plus 1ex minus .2ex}{1ex plus .2ex}
 
 \input{MaturaSkript.tex}
 
@@ -473,17 +476,17 @@ Zudem wurde sämtlicher im Rahmen dieser Arbeit verwendeter Code (insbesondere f
 \raggedright
 \printbibliography[heading=bibintoc,title={Literaturverzeichnis}]
 
+\vspace{1.5cm}
 \listoffigures
 \addcontentsline{toc}{section}{Abbildungsverzeichnis}
 
-\vspace{1.5cm}
+\newpage
 \listoftables
 \addcontentsline{toc}{section}{Tabellenverzeichnis}
-\newpage
 
 % --- Akronyme ---
 \printglossary[type=\acronymtype, title=Akronyme]
-\vspace{1.5cm}
+\newpage
 % --- GLOSSAR ---
 \printglossary[title=Glossar]
 

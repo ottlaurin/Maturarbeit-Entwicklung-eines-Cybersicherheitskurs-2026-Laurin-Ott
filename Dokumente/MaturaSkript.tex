@@ -96,8 +96,7 @@
 \begin{document}
 
 % --- TITELBLATT ---
-\begin{titlepage}
-    \centering
+\begin{center}
     \vspace*{2cm}
     
     {\Huge \textbf{Skript: Passwortsicherheit \& Phishing} \par}
@@ -116,13 +115,10 @@
     
     \vfill
     
-    {\large \textbf{Datum:} \today \par}
-\end{titlepage}
+    {\large \textbf{Datum:} 4. Januar 2027 \par}
+\end{center}
+\newpage
 
-% --- INHALTSVERZEICHNIS ---
-\newpage
-\tableofcontents
-\newpage
 
 % --- TEIL 1: PASSWORTSICHERHEIT ---
 \section{Passwortsicherheit}
@@ -185,8 +181,8 @@ Zusätzlich erhöht moderne \gls{mfa} (z.\,B. eine Bestätigung direkt auf dem S
         };
         \draw[->, very thick, maincolor, shorten >=2pt] (brute.south west) -- (3.5, 1.55);
     \end{tikzpicture}
-    \small{\caption[Suchraum und Angriffsarten]{Abdeckung des Suchraums nach Angriffsart: Der Dictionary Attack prüft nur reine Wörterbuch-Einträge, der hybride Angriff erweitert diesen Bereich um typische menschliche Muster, und Brute-Force durchsucht im schlimmsten Fall den gesamten Suchraum $N = R^L$.}
-    \label{fig:suchraum_angriffe}}
+    \small{\caption[Suchraum und Angriffsarten]{Abdeckung des Suchraums nach Angriffsart: Der Dictionary Attack prüft nur reine Wörterbuch-Einträge, der hybride Angriff erweitert diesen Bereich um typische menschliche Muster, und Brute-Force durchsucht im schlimmsten Fall den gesamten Suchraum $N = R^L$.}}
+    \label{fig:suchraum_angriffe}
 \end{figure}
 
 \subsection{Mathematische Grundlage: Die Passwort-Entropie}
@@ -496,7 +492,6 @@ Um sich vor \gls{phishing}-Angriffen zu schützen, gelten im Rahmen der IT-Siche
     \item \textbf{Sprache und Anrede analysieren:} Unpersönliche Anreden (z.~B. „Sehr \mbox{geehrter} Kunde“) sowie grammatikalische Fehler, Rechtschreibfehler, fehlende Umlaute oder auffällige Formulierungen bleiben wichtige Warnsignale für Phishing-Mails. Durch den Einsatz moderner KI-Tools sind Angreifer jedoch zunehmend in der Lage, sprachlich einwandfreie Nachrichten zu erstellen. Daher gilt,dass das Fehlen von Sprachfehlern kein Garantiebeweis für die Echtheit einer Nachricht ist. \cite{cisaphishingpostcard}
     \item \textbf{Direktzugriffe bevorzugen:} Webseiten und Portale stets manuell über die \mbox{Eingabe} der bekannten Adresse im Browser aufrufen, anstatt Links aus E-Mails zu folgen. \cite{cisaphishingpostcard}\cite{bacsphishing}
 \end{enumerate}
-
 \newpage
 % --- TEIL 3: ÜBUNGSAUFGABEN ---
 \section{Übungsaufgaben}
