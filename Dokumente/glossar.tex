@@ -12,7 +12,7 @@
 
 \newglossaryentry{entropie}{
     name={Entropie},
-    description={Mass für die mathematische Stärke und die \mbox{Unsicherheit} des Erzeugungsverfahrens bei der \mbox{Generierung} eines Passworts in Bit. Die Berechnungs-Formel setzt eine rein zufällige und unabhängige \mbox{Auswahl} voraus; bei manuell gewählten Passwörtern überschätzt sie die tatsächliche Stärke. Entropie aus dem SuchraumS $N$:
+    description={Mass für die mathematische Stärke und die \mbox{Unsicherheit} des Erzeugungsverfahrens bei der \mbox{Generierung} eines Passworts in Bit. Die Berechnungs-Formel setzt eine rein zufällige und unabhängige \mbox{Auswahl} voraus; bei manuell gewählten Passwörtern überschätzt sie die tatsächliche Stärke. Entropie aus dem Suchraum $N$:
     \[
     E = \log_2(N)
     \]
@@ -142,4 +142,12 @@
 \newglossaryentry{subdomain}{
     name={Subdomain},
     description={Ein Unterbereich einer registrierten Haupt-Domain, der ihr in der Internetadresse (URL) mit \mbox{einem} Punkt vorangestellt wird (z.\,B. \texttt{login} in \texttt{login.beispiel.ch}). Beim \gls{phishing} werden \mbox{Subdomains} häufig missbraucht, um bekannte Marken-Namen vor eine fremde Hauptdomain zu setzen \cite{mdn_url}.}
+}
+\newglossaryentry{hauptdomain}{
+    name={Hauptdomain},
+    description={Die offiziell registrierte Internetadresse, die sich aus der Second-Level-Domain und der Top-Level-Domain unmittelbar vor dem ersten einfachen Schrägstrich (/) zusammensetzt (z.\,B. \texttt{sbb.ch}). Sie wird weltweit nur einmal vergeben und identifiziert eindeutig den tatsächlichen Betreiber einer Webseite \cite{mdn_url}.}
+}
+\newglossaryentry{aitm}{
+    name={Adversary-in-the-Middle (AiTM)},
+    description={Eine Angriffsmethode (im Skript als \gls{livephishing} bezeichnet), bei der sich ein Angreifer mithilfe einer gefälschten Zwischenseite (Proxy) zwischen Opfer und echten Online-Dienst schaltet. Passwort, Einmalcode (MFA) und das anschliessend ausgestellte \gls{sessioncookie} werden in Echtzeit abgefangen, wodurch sich der Angreifer ohne erneute Authentifizierung im Konto anmelden kann \cite{cisamfa}.}
 }
