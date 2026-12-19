@@ -189,7 +189,7 @@ Zusätzlich erhöht moderne \gls{mfa} (z.\,B. eine Bestätigung direkt auf dem S
 \label{subsec:entropie}
 
 \subsubsection{Zeichensatz und Suchraum}
-Um die Widerstandsfähigkeit eines \gls{passwort}s zu berechnen, betrachtet man zunächst den verfügbaren \textbf{Zeichensatz} $R$. Damit ist die Menge aller erlaubten Zeichen gemeint, aus denen ein einzelnes Zeichen ausgewählt werden kann, beispielsweise nur die 26 Klein-Buchstaben ($R = 26$), Gross- und Kleinbuchstaben zusammen ($R = 52$) oder alle \mbox{druckbaren} ASCII-Zeichen inklusive Zahlen und Sonderzeichen ($R = 94$).
+Um die Widerstandsfähigkeit eines \glslink{passwort}{Passworts} zu berechnen, betrachtet man zunächst den verfügbaren \textbf{Zeichensatz} $R$. Damit ist die Menge aller erlaubten Zeichen gemeint, aus denen ein einzelnes Zeichen ausgewählt werden kann, beispielsweise nur die 26 Klein-Buchstaben ($R = 26$), Gross- und Kleinbuchstaben zusammen ($R = 52$) oder alle \mbox{druckbaren} ASCII-Zeichen inklusive Zahlen und Sonderzeichen ($R = 94$).
 
 Besteht ein Passwort aus $L$ unabhängig und zufällig gewählten Zeichen aus einem \mbox{Zeichensatz} der Grösse $R$, gibt es für jede Position $R$ Möglichkeiten. Die Gesamtzahl aller möglichen Kombinationen, der sogenannte \textbf{\gls{suchraum}} $N$, wächst daher exponentiell mit der Länge:
 $$N = R^L$$
@@ -197,7 +197,7 @@ $$N = R^L$$
 \textbf{Anschauliches Beispiel:} Besteht der Zeichensatz nur aus den drei Buchstaben \texttt{A}, \texttt{B} und \texttt{C} ($R = 3$) und hat das Passwort die Länge $L = 5$, existieren insgesamt $N = 3^5 = 243$ mögliche Kombinationen (von \texttt{AAAAA} bis \texttt{CCCCC}).
 
 \subsubsection{Entropie und die Einheit Bit}
-Die Stärke eines \gls{passwort}s beschreibt die \glslink{entropie}{Shannon-Entropie ($E$)} seines Erzeugungs-Verfahrens. Sie gibt an, \textbf{wie schwer ein Passwort zu erraten ist, wenn ein \mbox{Angreifer} das Verfahren kennt, mit dem es erzeugt wurde} (z.\,B. Zufallsgenerator mit \mbox{bekanntem} Zeichensatz oder eine Diceware-Wortliste).
+Die Stärke eines \glslink{passwort}{Passworts} beschreibt die \glslink{entropie}{Shannon-Entropie ($E$)} seines Erzeugungs-Verfahrens. Sie gibt an, \textbf{wie schwer ein Passwort zu erraten ist, wenn ein \mbox{Angreifer} das Verfahren kennt, mit dem es erzeugt wurde} (z.\,B. Zufallsgenerator mit \mbox{bekanntem} Zeichensatz oder eine Diceware-Wortliste).
 
 Die Entropie wird in der Einheit \gls{bit} angegeben. Ein \gls{bit} entspricht dabei einer \mbox{binären} Ja-Nein-Entscheidung ($1/0$), wie sie bei einem fairen Münzwurf entsteht. Mit jedem \mbox{zusätzlichen} Bit verdoppelt sich die Anzahl möglicher Kombinationen ($N$), das Erraten wird also doppelt so schwierig.
 
@@ -206,14 +206,14 @@ Die Entropie wird in der Einheit \gls{bit} angegeben. Ein \gls{bit} entspricht d
 Unter der Bedingung, dass alle Zeichen völlig zufällig und unabhängig voneinander \mbox{gewählt} werden (wie bei der Generierung durch einen \gls{passwortmanager}), berechnet sich die \gls{entropie} mit dem Zweierlogarithmus ($\log_2$):
 $$E = \log_2(N) = \log_2(R^L) = L \cdot \log_2(R)$$
 
-Für \gls{passphrase}n aus zufällig gewählten Wörtern gilt analog:
+Für \glslink{passphrase}{Passphrasen} aus zufällig gewählten Wörtern gilt analog:
 $$N = W^L$$
 $$E = \log_2(N) = \log_2(W^L) = L \cdot \log_2(W)$$
 
 \begin{itemize}
     \item $N$: Anzahl der möglichen Zeichenkombinationen für das \gls{passwort} oder Wörter-Kombinationen für die \gls{passphrase} (\gls{suchraum}).
     \item $E$: \gls{entropie} in \gls{bit} (Mass für die Unvorhersagbarkeit des Erzeugungsverfahrens).
-    \item $L$: Die Länge des \gls{passwort}s (Anzahl der verwendeten Zeichen) oder die Länge der \gls{passphrase} (Anzahl der verwendeten Wörter).
+    \item $L$: Die Länge des \glslink{passwort}{Passworts} (Anzahl der verwendeten Zeichen) oder die Länge der \gls{passphrase} (Anzahl der verwendeten Wörter).
     \item $R$: Die Grösse des verfügbaren Zeichensatzes (Anzahl verschiedener Zeichen).
     \item $W$: Die Anzahl der Wörter in der verwendeten Wortliste (z.\,B. $W = 7776$ bei Diceware).
 \end{itemize}
@@ -226,7 +226,7 @@ $$E = \log_2(N) = \log_2(W^L) = L \cdot \log_2(W)$$
     \item \textbf{Direkte Interpretation:} $n\text{ Bit}$ bedeutet anschaulich, dass das Passwort genauso schwer zu erraten ist wie das Ergebnis von $n$ fairen Münzwürfen hintereinander.
 \end{enumerate}
 
-Wichtig ist, dass diese Formeln eine echte Zufallsauswahl voraussetzen. Selbst gewählte \glslink{passwort}{Passwörter} (wie z.\,B. \texttt{Passwort1234!}) besitzen eine deutlich geringere effektive \gls{entropie}, da menschliche Eingaben vorhersehbaren Mustern folgen und dadurch der tatsächliche \gls{suchraum} für Angreifer stark schrumpft. Dasselbe gilt für selbst ausgedachte Sätze im Vergleich zu zufällig gewählten \gls{passphrase}n.
+Wichtig ist, dass diese Formeln eine echte Zufallsauswahl voraussetzen. Selbst gewählte \glslink{passwort}{Passwörter} (wie z.\,B. \texttt{Passwort1234!}) besitzen eine deutlich geringere effektive \gls{entropie}, da menschliche Eingaben vorhersehbaren Mustern folgen und dadurch der tatsächliche \gls{suchraum} für Angreifer stark schrumpft. Dasselbe gilt für selbst ausgedachte Sätze im Vergleich zu zufällig gewählten \glslink{passphrase}{Passphrasen}.
 
 \begin{itemize}
     \item \textbf{8 Zeichen (nur Kleinbuchstaben):} Bei $L = 8$ und einem Zeichensatz von $R = 26$ ergibt sich eine \gls{entropie} von:
@@ -311,10 +311,10 @@ Weil die Anzahl der möglichen Kombinationen ($N = R^L$) exponentiell mit der \m
 \subsection{Aktuelle Richtlinien und Best Practices}
 Moderne Richtlinien haben sich von alten Regeln verabschiedet. Heute gelten folgende Hauptempfehlungen:
 \begin{enumerate}
-    \item \textbf{Länge vor Komplexität:} Bevorzugung von \gls{passphrase}n aus mehreren \mbox{zufälligen} Wörtern. Selbst wenn Angreifer raffinierte Wörterbuchangriffe oder Kombinationen ausprobieren, bricht ein System bei langen Passphrasen \mbox{(oft auch ohne erzwungene Sonderzeichen)} ein, weil die schiere Länge den Suchraum unknackbar macht (bei einer \gls{diceware} von 7776 Wörtern wird eine \\ \gls{entropie} von über 80 \gls{bit} ab 7 rein zufällig gewählten Wörtern erreicht). (3.1.1.2 \cite{nist2025})
-    \item \textbf{Keine wiederholte Nutzung von \glslink{passwort}{Passwörtern}:} Jedes Konto sollte ein \mbox{einzigartiges} \gls{passwort} besitzen, um die Risiken bei \gls{datenleck}s zu minimieren. (3.1.1.2.4 \cite{nist2025})
+    \item \textbf{Länge vor Komplexität:} Bevorzugung von \glslink{passphrase}{Passphrasen} aus mehreren \mbox{zufälligen} Wörtern. Selbst wenn Angreifer raffinierte Wörterbuchangriffe oder Kombinationen ausprobieren, bricht ein System bei langen Passphrasen \mbox{(oft auch ohne erzwungene Sonderzeichen)} ein, weil die schiere Länge den Suchraum unknackbar macht (bei einer \gls{diceware} von 7776 Wörtern wird eine \\ \gls{entropie} von über 80 \gls{bit} ab 7 rein zufällig gewählten Wörtern erreicht). (3.1.1.2 \cite{nist2025})
+    \item \textbf{Keine wiederholte Nutzung von \glslink{passwort}{Passwörtern}:} Jedes Konto sollte ein \mbox{einzigartiges} \gls{passwort} besitzen, um die Risiken bei \glslink{datenleck}{Datenlecks} zu minimieren. (3.1.1.2.4 \cite{nist2025})
     \item \textbf{Vermeidung von \gls{passwort}-Änderungen ohne Anlass:} Regelmässige \mbox{erzwungene} \gls{passwort}-Änderungen erhöhen die Wahrscheinlichkeit, dass Nutzer schwächere \glslink{passwort}{Passwörter} wählen oder diese aufschreiben. Nur bei Verdacht auf Kompromittierung sollte ein \gls{passwort} geändert werden. (3.1.1.2 \cite{nist2025})
-    \item \textbf{Einsatz von \gls{passwortmanager}n:} Generierung und Verwaltung einzigartigen \mbox{\glslink{passwort}{Passwörtern}}. (3.1.1.2 \cite{nist2025})
+    \item \textbf{Einsatz von \glslink{passwortmanager}{Passwortmanagern}:} Generierung und Verwaltung einzigartigen \mbox{\glslink{passwort}{Passwörtern}}. (3.1.1.2 \cite{nist2025})
     \item \textbf{Aktivierung von \gls{mfa}:} Einrichtung eines zweiten Faktors (z.\,B. aufs \mbox{Smartphone}). (2.1 und 2.2 \cite{nist2025})
 \end{enumerate}
 
@@ -487,7 +487,7 @@ Um sich vor \gls{phishing}-Angriffen zu schützen, gelten im Rahmen der IT-Siche
         \caption[Ablauf eines Adversary-in-the-Middle-Angriffs (AiTM)]{Vereinfachtes Schema eines Live-Phishing-Angriffs (Adversary-in-the-Middle): Die gefälschte Zwischenseite leitet Passwort und MFA-Bestätigung in Echtzeit an den echten Dienst weiter und übernimmt anschliessend das \gls{sessioncookie}.}
         \label{fig:aitm_schema}
     \end{figure}
-    \item \textbf{Keine sensiblen Daten preisgeben:} Seriöse Institutionen fragen niemals per E-Mail, SMS oder Telefon nach \glslink{passwort}{Passwörtern} oder \gls{pin}s. \cite{bacsphishing}
+    \item \textbf{Keine sensiblen Daten preisgeben:} Seriöse Institutionen fragen niemals per E-Mail, SMS oder Telefon nach \glslink{passwort}{Passwörtern} oder \glslink{pin}{Pins}. \cite{bacsphishing}
     \item \textbf{Dringlichkeit und Druckmittel hinterfragen:} E-Mails, die mit \mbox{unbegründeten} Drohungen (z.~B. sofortige Kontosperrung) oder kurzen Fristen Panik erzeugen \mbox{wollen}, kritisch prüfen. \cite{cisaphishingpostcard}
     \item \textbf{Sprache und Anrede analysieren:} Unpersönliche Anreden (z.~B. „Sehr \mbox{geehrter} Kunde“) sowie grammatikalische Fehler, Rechtschreibfehler, fehlende Umlaute oder auffällige Formulierungen bleiben wichtige Warnsignale für Phishing-Mails. Durch den Einsatz moderner KI-Tools sind Angreifer jedoch zunehmend in der Lage, sprachlich einwandfreie Nachrichten zu erstellen. Daher gilt,dass das Fehlen von Sprachfehlern kein Garantiebeweis für die Echtheit einer Nachricht ist. \cite{cisaphishingpostcard}
     \item \textbf{Direktzugriffe bevorzugen:} Webseiten und Portale stets manuell über die \mbox{Eingabe} der bekannten Adresse im Browser aufrufen, anstatt Links aus E-Mails zu folgen. \cite{cisaphishingpostcard}\cite{bacsphishing}
@@ -531,7 +531,7 @@ Für \glslink{passwort}{Passwörter} gilt:
 \[
 E = L \cdot \log_2(R)
 \]
-Für \gls{passphrase}n gilt:
+Für \glslink{passphrase}{Passphrasen} gilt:
 \[
 E = L \cdot \log_2(W)
 \]
@@ -591,7 +591,7 @@ Betrachten Sie die folgenden beiden \glslink{passwort}{Passwörter}:
 Welche der folgenden Aussagen entsprechen den aktuellen Best Practices \newline(z.\,B. nach \gls{nist})? Begründen Sie Ihre Antwort kurz.
 \begin{enumerate}[label=\Alph*)]
     \item „Ein sicheres \gls{passwort} muss alle 30 Tage geändert werden.“
-    \item „\gls{passphrase}n aus mehreren zufälligen Wörtern sind in der Regel sicherer und merkbarer als kurze, komplexe Zeichenketten.“
+    \item „\glslink{passphrase}{Passphrasen} aus mehreren zufälligen Wörtern sind in der Regel sicherer und merkbarer als kurze, komplexe Zeichenketten.“
     \item „Verwenden Sie das gleiche \gls{passwort} für mehrere Dienste, solange es sehr lang ist.“
     \item „Der Einsatz eines \gls{passwortmanager} wird empfohlen, um für jeden Dienst ein einzigartiges, zufälliges \gls{passwort} zu generieren.“
 \end{enumerate}
@@ -600,7 +600,7 @@ Welche der folgenden Aussagen entsprechen den aktuellen Best Practices \newline(
 \begin{solutionbox}[Musterlösung Aufgabe 6]
 \begin{enumerate}[label=\Alph*)]
     \item \textbf{Falsch:} Regelmässige erzwungene Änderungen verleiten Nutzer zu \mbox{schwächeren} \glslink{passwort}{Passwörtern} oder Mustern. Eine Änderung sollte nur bei Verdacht auf Kompromittierung erfolgen.
-    \item \textbf{Richtig (Best Practice):} \gls{passphrase}n bieten durch ihre Länge eine hohe \gls{entropie} (über 80 Bit) und sind widerstandsfähiger gegen Angriffe.
+    \item \textbf{Richtig (Best Practice):} \glslink{passphrase}{Passphrasen} bieten durch ihre Länge eine hohe \gls{entropie} (über 80 Bit) und sind widerstandsfähiger gegen Angriffe.
     \item \textbf{Falsch:} \glslink{passwort}{Passwörter} dürfen niemals mehrfach genutzt werden, um \mbox{Folgeschäden} bei Datenlecks zu verhindern.
     \item \textbf{Richtig (Best Practice):} Ein \gls{passwortmanager} ermöglicht die sichere \mbox{Generierung} und Verwaltung von einzigartigen \glslink{passwort}{Passwörtern} für jeden Dienst.
 \end{enumerate}

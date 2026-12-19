@@ -2,96 +2,96 @@
 
 \newglossaryentry{Multi-Faktor-Authentisierung}{
     name={Multi-Faktor-Authentisierung},
-    description={Ein Sicherheitsverfahren, bei dem mehrere unabhängige Faktoren zur Authentifizierung kombiniert werden.}
+    description={Ein Sicherheitsverfahren, bei dem mehrere unabhängige Faktoren zur Authentifizierung kombiniert werden \cite{cisamfa, nist2025}.}
 }
 
 \newglossaryentry{passwort}{
     name={Passwort},
-    description={Eine geheime Zeichenkette, die zur Authentisierung dient.}
+    description={Eine geheime Zeichenkette, die zur Authentisierung dient \cite{nist2025}.}
 }
 
 \newglossaryentry{entropie}{
     name={Entropie},
-    description={Mass für die mathematische Stärke und die Unsicherheit des Erzeugungsverfahrens bei der Generierung eines \gls{passwort}s in \gls{bit}. Die Berechnungsformel setzt eine rein zufällige und unabhängige Auswahl voraus; bei manuell gewählten \glslink{passwort}{Passwörtern} überschätzt sie die tatsächliche Stärke. Entropie aus dem \gls{suchraum} $N$:
+    description={Mass für die mathematische Stärke und die \mbox{Unsicherheit} des Erzeugungsverfahrens bei der \mbox{Generierung} eines Passworts in Bit. Die Berechnungs-Formel setzt eine rein zufällige und unabhängige \mbox{Auswahl} voraus; bei manuell gewählten Passwörtern überschätzt sie die tatsächliche Stärke. Entropie aus dem SuchraumS $N$:
     \[
     E = \log_2(N)
     \]
-    Für Zeichen-Passwörter gilt $N = R^L$ (Zeichenvorrat $R$, Länge $L$), für Wort-Passphrasen gilt $N = W^L$ (Wörterbuchgrösse $W$, Länge $L$ in Wörtern).}
+    Für Zeichen-Passwörter gilt $N = R^L$ (Zeichenvorrat $R$, Länge $L$), für Wort-Passphrasen gilt $N = W^L$ (Wörterbuchgrösse $W$, Länge $L$ in Wörtern) \cite{nist2025}.}
 }
 
 \newglossaryentry{bruteforce}{
     name={Brute-Force-Angriff},
-    description={Ein automatisierter Angriff, bei dem Programme alle möglichen Zeichenkombinationen systematisch \mbox{durchprobieren}.}
+    description={Ein automatisierter Angriff, bei dem Programme alle möglichen Zeichenkombinationen systematisch \mbox{durchprobieren} \cite{nist2025}.}
 }
 
 \newglossaryentry{dictionaryattack}{
     name={Dictionary Attack (Wörterbuchangriff)},
-    description={Ein gezielter Angriff, bei dem Listen mit \mbox{gebräuchlichen} Wörtern, Namen und bekannten Passwörtern systematisch getestet werden.}
+    description={Ein gezielter Angriff, bei dem Listen mit \mbox{gebräuchlichen} Wörtern, Namen und bekannten Passwörtern systematisch getestet werden \cite{nist2025}.}
 }
 
 \newglossaryentry{datenleck}{
     name={Datenleck},
-    description={Ein Vorfall, bei dem vertrauliche Daten unabsichtlich oder absichtlich veröffentlicht oder gestohlen werden.}
+    description={Ein Vorfall, bei dem vertrauliche Daten unabsichtlich oder absichtlich veröffentlicht oder gestohlen werden \cite{nist2025}.}
 }
 
 \newglossaryentry{passwortmanager}{
     name={Passwort-Manager},
-    description={Software zur sicheren Verwaltung und Generierung von Passwörtern.}
+    description={Software zur sicheren Verwaltung und Generierung von Passwörtern \cite{nist2025}.}
 }
 
 \newglossaryentry{passphrase}{
     name={Passphrase},
-    description={Eine längere Zeichenkette, oft bestehend aus mehreren zufälligen Wörtern, die als Passwort verwendet wird.}
+    description={Eine längere Zeichenkette, oft bestehend aus mehreren zufälligen Wörtern, die als Passwort verwendet wird \cite{nist2025}.}
 }
 
 \newglossaryentry{phishing}{
     name={Phishing},
-    description={Eine Form des Social Engineering, bei der Angreifer versuchen, über gefälschte E-Mails, Nachrichten oder Webseiten an vertrauliche Daten zu gelangen.}
+    description={Eine Form des Social Engineering, bei der Angreifer versuchen, über gefälschte E-Mails, Nachrichten oder Web-Seiten an vertrauliche Daten zu gelangen \cite{bacsphishing, cisaphishingpostcard}.}
 }
 
 \newglossaryentry{socialengineering}{
     name={Social Engineering},
-    description={Die Manipulation von Personen durch psychologische Tricks, um an vertrauliche Informationen zu gelangen.}
+    description={Die Manipulation von Personen durch psychologische Tricks, um an vertrauliche Informationen zu gelangen \cite{bacsphishing, cisaphishingpostcard}.}
 }
 
 \newglossaryentry{spearphishing}{
     name={Spear-Phishing},
-    description={Ein gezielter Phishing-Angriff, der auf eine spezifische Person oder bestimmte Mitarbeiter zugeschnitten ist.}
+    description={Ein gezielter Phishing-Angriff, der auf eine spezifische Person oder bestimmte Mitarbeiter zugeschnitten ist \cite{bacsphishing}.}
 }
 
 \newglossaryentry{quishing}{
     name={Quishing},
-    description={Eine Phishing-Methode, bei der manipulierte QR-Codes eingesetzt werden, um Opfer auf gefälschte Webseiten zu leiten.}
+    description={Eine Phishing-Methode, bei der manipulierte QR-Codes eingesetzt werden, um Opfer auf gefälschte Webseiten zu leiten \cite{bacsphishing}.}
 }
 
 \newglossaryentry{vishing}{
     name={Vishing},
-    description={Eine Phishing-Methode, bei der Angreifer telefonisch versuchen, vertrauliche Informationen zu erlangen.}
+    description={Eine Phishing-Methode, bei der Angreifer telefonisch versuchen, vertrauliche Informationen zu erlangen \cite{bacs2026statistik, bacsphishing}.}
 }
 
 \newglossaryentry{klassischesphishing}{
     name={Klassisches Phishing},
-    description={Eine Phishing-Methode, bei der Angreifer E-Mails oder Nachrichten an eine breite Masse von Personen senden, um an vertrauliche Informationen zu gelangen.}
+    description={Eine Phishing-Methode, bei der Angreifer E-Mails oder Nachrichten an eine breite Masse von Personen senden, um an vertrauliche Informationen zu gelangen \cite{bacsphishing}.}
 }
 
 \newglossaryentry{smishing}{
     name={Smishing},
-    description={Eine Phishing-Methode, bei der Angreifer über SMS versuchen, vertrauliche Informationen zu erlangen.}
+    description={Eine Phishing-Methode, bei der Angreifer über SMS versuchen, vertrauliche Informationen zu erlangen \cite{bacsphishing}.}
 }
 
 \newglossaryentry{typosquatting}{
     name={Typosquatting},
-    description={Eine Technik, bei der Angreifer Domains registrieren, die ähnlich zu bekannten Webseiten sind, um Nutzer durch Tippfehler auf gefälschte Seiten zu locken.}
+    description={Eine Technik, bei der Angreifer Domains registrieren, die ähnlich zu bekannten Webseiten sind, um Nutzer durch Tippfehler auf gefälschte Seiten zu locken \cite{bacsphishing}.}
 }
 
 \newglossaryentry{pin}{
     name={PIN},
-    description={Eine persönliche Identifikationsnummer, oft verwendet zur Authentifizierung von Nutzern.}
+    description={Eine persönliche Identifikationsnummer, oft \mbox{verwendet} zur Authentifizierung von Nutzern \cite{nist2025}.}
 }
 
 \newglossaryentry{suchraum}{
     name={Suchraum},
-    description={Der gesamte mögliche Suchraum für ein \gls{passwort} oder einer \gls{passphrase}, bestehend aus allen möglichen (Zeichen)-Kombinationen.}
+    description={Die Gesamtheit aller möglichen (Zeichen-) Kombinationen für ein Passwort oder eine Passphrase \cite{nist2025}.}
 }
 
 \newglossaryentry{bit}{
@@ -101,35 +101,45 @@
 
 \newglossaryentry{livephishing}{
     name={Live-Phishing},
-    description={Beim Live-Phishing schalten Kriminelle eine gefälschte Website dazwischen, um Passwort und Einmalcode (MFA) in Echtzeit abzufangen und sich sofort auf der echten Seite einzuloggen.}
+    description={Beim Live-Phishing schalten Kriminelle eine \mbox{gefälschte} Website dazwischen, um Passwort und Einmalcode (MFA) in Echtzeit abzufangen und sich sofort auf der echten Seite einzuloggen \cite{cisamfa}.}
 }
 
 \newglossaryentry{diceware}{
     name={Diceware-Wortliste},
-    description={Eine Diceware-Wortliste ist eine nummerierte Liste mit genau 7776 verschiedenen Wörtern. Man würfelt für jedes Wort fünfmal mit einem normalen Würfel, liest die gezogene Zahl ab und erhält so ein völlig zufälliges Wort für eine extrem sichere Passphrase.  }
+    description={Eine Diceware-Wortliste ist eine nummerierte Liste mit genau 7776 verschiedenen Wörtern. Man würfelt für jedes Wort fünfmal mit einem normalen Würfel, liest die gezogene Zahl ab und erhält so ein völlig \mbox{zufälliges} Wort für eine extrem sichere Passphrase \cite{nist2025}.}
 }
 
 \newglossaryentry{hybridattack}{
     name={Hybrider Angriff},
-    description={Eine Kombination aus Wörterbuchangriff (Dictionary Attack) und Brute-Force-Angriff. Dabei werden bekannte Wörter aus Wortlisten gezielt mit typischen menschlichen Mustern wie Grossbuchstaben am Anfang, Zahlen, Jahreszahlen oder Sonderzeichen am Ende ergänzt (z.\,B. \texttt{Sommer2026!}), um vorhersehbare Passwörter schneller zu erraten.}
+    description={Eine Kombination aus Wörterbuchangriff (\mbox{Dictionary} Attack) und Brute-Force-Angriff. Dabei werden \mbox{bekannte} Wörter aus Wortlisten gezielt mit \mbox{typischen} menschlichen Mustern wie Grossbuchstaben am \mbox{Anfang}, Zahlen, Jahreszahlen oder Sonderzeichen am Ende ergänzt (z.\,B. \texttt{Sommer2026!}), um \mbox{vorhersehbare} Passwörter schneller zu erraten \cite{nist2025}.}
 }
 
 \newglossaryentry{sessioncookie}{
     name={Session-Cookie},
-    description={Eine kleine Textdatei (Sitzungstoken), die eine Webseite nach erfolgreicher Anmeldung im Browser speichert. Dadurch erkennt der Dienst den Benutzer bei weiteren Seitenaufrufen wieder, ohne dass bei jedem Klick erneut Passwort und zweiter Faktor eingegeben werden müssen. Wird ein Session-Cookie beim Live-Phishing abgefangen, kann ein Angreifer die laufende Sitzung ohne Passwort übernehmen.}
+    description={Eine kleine Textdatei (Sitzungstoken), die eine Web-Seite nach erfolgreicher Anmeldung im Browser \mbox{speichert}. Dadurch erkennt der Dienst den \mbox{Benutzer} bei weiteren Seitenaufrufen wieder, ohne dass bei \mbox{jedem} Klick erneut Passwort und zweiter Faktor \mbox{eingegeben} werden müssen. Wird ein Session-Cookie beim Live-Phishing abgefangen, kann ein Angreifer die \mbox{laufende} Sitzung ohne Passwort übernehmen \cite{cisamfa}.}
 }
 
 \newglossaryentry{Time-based One-Time Password}{
     name={Time-based One-Time Password},
-    description={Ein zeitbasiertes Einmalpasswort (meist ein sechsstelliger Code), das von einer Authenticator-App auf dem Smartphone aus einem geheimen Schlüssel und der aktuellen Uhrzeit berechnet wird. Der Code ist in der Regel nur 30 Sekunden gültig. Da TOTP-Codes nicht an eine bestimmte Webseite gebunden sind, können sie beim Live-Phishing abgefangen und in Echtzeit missbraucht werden.}
+    description={Ein zeitbasiertes Einmalpasswort (meist ein sechs-stelliger Code), das von einer Authenticator-App auf dem Smartphone aus einem geheimen Schlüssel und der aktuellen Uhrzeit berechnet wird. Der Code ist in der Regel nur 30 Sekunden gültig. Da TOTP-Codes nicht an eine bestimmte Webseite gebunden sind, können sie beim Live-Phishing abgefangen und in \mbox{Echtzeit} \mbox{missbraucht} werden \cite{cisamfa, nist2025}.}
 }
 
 \newglossaryentry{credentialstuffing}{
     name={Credential Stuffing},
-    description={Eine automatisierte Angriffsmethode, bei der gestohlene Zugangsdaten (Benutzername/E-Mail-Adresse und Passwort) aus einem früheren Datenleck systematisch bei anderen Online-Diensten ausprobiert werden. Der Angriff nutzt aus, dass viele Nutzer dasselbe Passwort für mehrere Konten verwenden.}
+    description={Eine automatisierte Angriffsmethode, bei der \mbox{gestohlene} Zugangsdaten (Benutzername/E-Mail-Adresse und Passwort) aus einem früheren Datenleck systematisch bei anderen Online-Diensten \mbox{ausprobiert} werden. Der Angriff nutzt aus, dass viele Nutzer dasselbe Passwort für mehrere Konten verwenden \cite{nist2025}.}
 }
 
 \newglossaryentry{passkey}{
     name={Passkey},
-    description={Ein Passkey ist ein kryptografisches Anmeldeverfahren, das auf Public-Key-Kryptografie basiert und die Verwendung von Passwörtern überflüssig macht. Passkeys werden in der Regel auf Geräten wie Smartphones oder Computern gespeichert und ermöglichen eine sichere Authentifizierung durch biometrische Merkmale (z.\,B. Fingerabdruck oder Gesichtserkennung) oder Geräte-PINs.}
+    description={Ein Passkey ist ein kryptografisches Anmelde-Verfahren, das auf Public-Key-Kryptografie basiert und die Verwendung von Passwörtern überflüssig macht. \mbox{Passkeys} werden in der Regel auf \mbox{Geräten} wie \mbox{Smartphones} oder Computern gespeichert und \mbox{ermöglichen} eine sichere Authentifizierung durch \mbox{biometrische} Merkmale (z.\,B. Fingerabdruck oder Gesichts-Erkennung) oder Geräte-PINs \cite{cisamfa, nist2025}.}
+}
+
+\newglossaryentry{kognitivedissonanz}{
+    name={Kognitive Dissonanz},
+    description={Unangenehmer innerer Spannungszustand, der \mbox{entsteht}, wenn zwei eigene Überzeugungen oder eine Überzeugung und eine neue Erfahrung im Widerspruch zueinander stehen. Betroffene versuchen diese Spannung aufzulösen, indem sie ihre bisherige Einstellung oder ihr Verhalten anpassen \cite{dorsch_dissonanz}.}
+}
+
+\newglossaryentry{subdomain}{
+    name={Subdomain},
+    description={Ein Unterbereich einer registrierten Haupt-Domain, der ihr in der Internetadresse (URL) mit \mbox{einem} Punkt vorangestellt wird (z.\,B. \texttt{login} in \texttt{login.beispiel.ch}). Beim \gls{phishing} werden \mbox{Subdomains} häufig missbraucht, um bekannte Marken-Namen vor eine fremde Hauptdomain zu setzen \cite{mdn_url}.}
 }
